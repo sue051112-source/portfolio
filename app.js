@@ -76,6 +76,7 @@ const AWN=PR.awards.reduce((a,w)=>a+w[3].length,0);$('#awcount').textContent=pad
 $('#awg').innerHTML=PR.awards.map(([w,sub,id,list])=>`<div class="wr"><div class="wl">${id?`<a href="#work-${id}"><b>${esc(w)}</b><small>${esc(sub)}</small><span class="vp">프로젝트 보기 →</span></a>`:`<div><b>${esc(w)}</b><small>${esc(sub)}</small></div>`}<span class="n">${pad(list.length)}<i>award${list.length>1?'s':''}</i></span></div><div class="ws">${list.map(([pr,pr2,org,logo,top,wm])=>`<div class="aw1${top?' top':''}"><div class="lg">${logo?`<img src="img/aw/${logo}.webp" alt="${esc(org)} 로고">`:`<span class="wm">${esc(wm||org).replace(/\n/g,'<br>')}</span>`}</div><div><p class="pr" style="margin:0">${esc(pr)}${pr2?`<em>${esc(pr2)}</em>`:''}</p></div><span class="og">${esc(org)} · 2026</span></div>`).join('')}</div></div>`).join('');
 const D=PR.disc;
 $('#matrix').innerHTML=`<table class="mx"><thead><tr><th class="p">Project</th><th class="p">Context</th>${D.map(([k,l])=>`<th>${esc(l)}</th>`).join('')}<th class="p" style="text-align:right">Award</th></tr></thead><tbody>${ordered.map(p=>`<tr><td class="p"><a href="#work-${p.id}">${esc(p.title)}</a><small>${esc(p.kr)}</small></td><td class="g">${esc(p.client?'산학 · '+p.client:p.course)}</td>${D.map(([k])=>`<td>${(p.disc||[]).includes(k)?`<i class="d${p.award?' r':''}"></i>`:''}</td>`).join('')}<td class="aw">${esc(p.award||'')}</td></tr>`).join('')}</tbody></table>`;
+$('#matrix').insertAdjacentHTML('beforeend',`<div class="mxm">${ordered.map(p=>`<a href="#work-${p.id}"><b>${esc(p.title)}</b><small>${esc(p.client?'산학 · '+p.client:p.course)}${p.award?` · <em>${esc(p.award)}</em>`:''}</small><span>${D.filter(([k])=>(p.disc||[]).includes(k)).map(([k,l])=>`<i>${esc(l)}</i>`).join('')}</span></a>`).join('')}</div>`);
 
 $('#a4lead').textContent=PR.lead;
 $('#a4facts').innerHTML=PR.facts4.map(([k,v])=>`<div class="r"><span>${esc(k)}</span>${Array.isArray(v)?`<ul>${v.map(([y,t,s])=>`<li><i>${esc(y)}</i><span>${esc(t)}</span><em>${esc(s||'')}</em></li>`).join('')}</ul>`:`<span>${esc(v)}</span>`}</div>`).join('');
@@ -466,10 +467,10 @@ function roleProc(p){const X=(window.PROC||{})[p.id];if(!X)return'';
   const r=known(p.role)?p.role:'';const m=r.match(/기여도\s*(\d+%)/);const pct=m?m[1]:'';
   const tasks=r.replace(/\(?\s*기여도\s*\d+%\s*\)?/,'').split('·').map(t=>t.trim()).filter(Boolean);
   const team=known(p.team)?p.team:'';
-  const hasMe=tasks.length||X.mine;const role=`<div class="rl2${hasMe?'':' solo'}">${hasMe?'':'<!--'}<div class="rme"><p class="mono">My part</p>${pct?`<b class="pct">${pct}</b><small>개인 기여도</small>`:''}${tasks.length&&!X.mine?`<ul>${tasks.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:`<p class="tbd">개인 역할 정리 중</p>`}${X.mine?`<p class="mine">${esc(X.mine)}</p>`:''}</div>${hasMe?'':'-->'}<div class="rteam"><p class="mono">Team</p><p>${esc(team||'개인 프로젝트')}</p><p class="mono" style="margin-top:22px">Team outputs</p><p>${esc(X.out||'')}</p>${X.ai?`<p class="mono" style="margin-top:22px">Images</p><p class="ainote">${esc(X.ai)}</p>`:''}${X.link?`<a class="plink" href="${X.link[0]}" target="_blank" rel="noopener">${esc(X.link[1])} ↗</a>`:''}</div></div>`;
+  const hasMe=tasks.length||X.mine;const role=`<div class="rl2${hasMe?'':' solo'}">${hasMe?'':'<!--'}<div class="rme"><p class="mono">My part</p>${pct?`<b class="pct">${pct}</b><small>개인 기여도</small>`:''}${tasks.length&&!X.mine?`<ul>${tasks.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${X.mine?`<p class="mine">${esc(X.mine)}</p>`:''}</div>${hasMe?'':'-->'}<div class="rteam"><p class="mono">Team</p><p>${esc(team||'개인 프로젝트')}</p><p class="mono" style="margin-top:22px">Team outputs</p><p>${esc(X.out||'')}</p>${X.ai?`<p class="mono" style="margin-top:22px">Images</p><p class="ainote">${esc(X.ai)}</p>`:''}${X.link?`<a class="plink" href="${X.link[0]}" target="_blank" rel="noopener">${esc(X.link[1])} ↗</a>`:''}</div></div>`;
   let qn=0;const items=X.p.map((t,k)=>t?`<li><span>${pad(++qn)}</span><h4>${PK[k]}</h4><p>${esc(t)}</p></li>`:'').join('');
   return `<section class="blk rproc" id="b-proc"><div class="bh"><span class="mono">Process</span><h2>어떻게 판단했나</h2></div>${role}<ol class="proc">${items}</ol></section>`}
-function tagSrc(root){const M=window.IMGSRC||{};(root||document).querySelectorAll('img').forEach(im=>{const n=(im.getAttribute('src')||'').replace(/^.*\//,'').replace(/\.\w+$/,'');if(M[n]==='ai'){const f=im.closest('figure')||im.parentElement;if(f&&!f.querySelector(':scope>.src')){if(getComputedStyle(f).position==='static')f.style.position='relative';const t=document.createElement('span');t.className='src';t.textContent='AI 생성 이미지';f.appendChild(t)}}})}
+function tagSrc(root){const M=window.IMGSRC||{};(root||document).querySelectorAll('img').forEach(im=>{const n=(im.getAttribute('src')||'').replace(/^.*\//,'').replace(/\.\w+$/,'');if(M[n]==='ai'){const f=im.closest('figure')||im.parentElement;if(f&&!f.querySelector(':scope>.src')){const t=document.createElement('span');t.className='src';t.textContent='AI 생성 이미지';f.appendChild(t)}}})}
 function renderCase(i){
   const p=P[i],flat=!(p.model||p.proc);
   document.body.classList.toggle('case-flat',flat);document.body.classList.remove('case-no3d');
@@ -517,7 +518,7 @@ function renderCase(i){
       <figure class="wmob"><div class="wphone"><div class="wscr" data-k="m">${slides(w.mob,'모바일')}</div></div><figcaption>Mobile</figcaption></figure>
     </div><div class="wfoot"><ol class="wdots">${w.sec.map((t,k)=>`<li><button type="button" data-ws="${k}" class="${k?'':'on'}">${esc(t)}</button></li>`).join('')}</ol><a class="plink" href="${w.url}" target="_blank" rel="noopener">실제 사이트 열기 ↗</a></div></section>`}
   const hot=p.hotspots&&!no3d&&(p.model||p.proc);
-  if(hot){const col=s=>p.hotspots.map((x,q)=>x.side===s?`<button type="button" class="hl ${s}" data-h="${q}"><em>${pad(q+1)}</em><b>${esc(x.t)}</b><span>${esc(x.p)}</span></button>`:'').join('');
+  if(hot){const col=s=>p.hotspots.map((x,q)=>x.side===s?`<button type="button" class="hl ${s}" data-h="${q}" style="order:${q}"><em>${pad(q+1)}</em><b>${esc(x.t)}</b><span>${esc(x.p)}</span></button>`:'').join('');
     h+=sec('02','b-det',p.detailTitle||'Details',`<div class="dw mhost" data-kind="det"><div class="hcol">${col('l')}</div><div class="dstage"></div><div class="hcol">${col('r')}</div>
       <svg class="hlines" aria-hidden="true"><path class="all"/><path class="on"/></svg>${p.hotspots.map((x,q)=>`<button type="button" class="hs" data-h="${q}" aria-label="${esc(x.t)}"><i>${q+1}</i></button>`).join('')}</div>${p.detailsRest?`<div class="dets rest">${p.detailsRest.map(([a,b])=>`<div><h4>${esc(a)}</h4><p>${esc(b)}</p></div>`).join('')}</div>`:''}`)}
   else h+=sec('02','b-det',p.detailTitle||'Details',`<div class="dets">${(p.details||[]).map(([a,b])=>`<div><h4>${esc(a)}</h4><p>${esc(b)}</p></div>`).join('')}</div>`);
@@ -888,7 +889,7 @@ function warmMini(it,m){if(it._warm)return;it._warm=1;const vis=[];it.root.trave
 const det={on:-1,ry:0,vy:0,drag:false,x:0,camP:new THREE.Vector3(),camT:new THREE.Vector3(),init:false};
 function miniPass(it,host,dt){
   const m=getMini();if(m.c.parentNode!==host){host.prepend(m.c);m.w=0}
-  const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;if(m.w!==w||m.h!==h){m.r.setSize(w,h,false);m.w=w;m.h=h;m.cam.aspect=w/h;m.cam.updateProjectionMatrix()}
+  const mob=host.dataset.kind==='det'&&innerWidth<=760;const w=host.clientWidth,h=mob?Math.round(Math.min(innerHeight*.5,w*1.1)):host.clientHeight;if(!w||!h)return;if(m.w!==w||m.h!==h){m.r.setSize(w,h,false);m.w=w;m.h=h;m.cam.aspect=w/h;m.cam.updateProjectionMatrix()}
   const kind=host.dataset.kind;const k=reduce?1:1-Math.exp(-dt*3);
   warmMini(it,m);
   it.root.visible=true;setVis(it,1);it.posed=true;
@@ -921,7 +922,7 @@ function miniPass(it,host,dt){
 const _v=new THREE.Vector3();
 function hotAt(it,h){if(h.at)return new THREE.Vector3(...h.at);if(!h._c){const b=groupBox(it,[h.g]);h._c=b.getCenter(new THREE.Vector3());if(h.top)h._c.y=b.max.y}return h._c.clone()}
 function placeHotspots(it,host,c){
-  const wrap=host;const wr=wrap.getBoundingClientRect(),hr=host.getBoundingClientRect();
+  const wrap=host;const wr=wrap.getBoundingClientRect(),cv=host.querySelector('canvas.mini'),hr=(innerWidth<=760&&cv)?cv.getBoundingClientRect():host.getBoundingClientRect();
   it.model.updateMatrixWorld(true);let d='';
   it.p.hotspots.forEach((h,q)=>{_v.copy(hotAt(it,h)).applyMatrix4(it.model.matrixWorld).project(c);
     const x=hr.left-wr.left+(_v.x+1)/2*hr.width,y=hr.top-wr.top+(1-_v.y)/2*hr.height;
