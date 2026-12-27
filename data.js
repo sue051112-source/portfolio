@@ -10,7 +10,7 @@ window.PROFILE = {
   heroPick: ['cartin', 'ongrip', 'mondelapin', 'seoullo', 'iceweep', 'dangerdash', 'simpleus', 'elizabeth'],
   heroWords: { cartin: 'SORT', ongrip: 'HOLD', mondelapin: 'PLAY', iceweep: 'COOL', dangerdash: 'LEARN', simpleus: 'GLOW', elizabeth: 'WRAP', seoullo: 'WALK' },
   heroImgs: { cartin: 'hx-cart', ongrip: 'hx-og', mondelapin: 'hx-mond', iceweep: 'hx-ice', dangerdash: 'hx-dd', simpleus: 'hx-simp', elizabeth: 'hx-eliz', seoullo: 'hx-sl' },
-  heroPos: { cartin: [0.9, 50], ongrip: [0.42, 50], mondelapin: [0.72, 52], iceweep: [0.6, 52], dangerdash: [0.62, 53], simpleus: [0.8, 52], elizabeth: [0.88, 51], seoullo: [1.0, 52] },
+  heroPos: { cartin: [0.9, 50], ongrip: [0.42, 50], mondelapin: [0.72, 52], iceweep: [0.6, 52], dangerdash: [0.62, 53], simpleus: [0.74, 52], elizabeth: [0.88, 51], seoullo: [1.0, 52] },
   since: '2024',
   intro: '사람들이 매일 반복하는 행동을 관찰하고, 그 행동을 덜어주는 형태와 구조를 설계합니다.',
   about: '사람들이 매일 반복하는 행동을 관찰하고, 그 행동을 덜어주는 형태와 구조를 설계합니다. 2026년에는 산학 프로젝트 4개, 수업 프로젝트 3개, 공모전 출품작 2개를 진행했습니다. 매장 관찰과 인터뷰로 문제를 찾고, Rhino로 모델링한 뒤 목업으로 크기와 결합을 확인합니다.',
