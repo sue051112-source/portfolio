@@ -375,6 +375,7 @@ function ensure(i){
       if(p.id==='elizabeth'||p.id==='balancerx'){const b=new THREE.Box3().setFromObject(holder);holder.position.y=-b.getCenter(new THREE.Vector3()).y}
     }
     if(p.id==='iceweep'){iceSetup(it,'point')}
+    if(p.id==='dangerdash'){try{ddSetup(it)}catch(e){console.error(e)}}
     const lu=p.id==='elizabeth'?p.lineup:p.id==='iceweep'?[['#f7c2cf','point'],['#e6d3f2','wide'],['#fbe7b8','curve'],['#c8ddf5','contour']]:null;
     if(lu){
       it.lineup=[];const n=lu.length,gap=p.id==='elizabeth'?1.12:1.42;it.lineX=lu.map((_,k)=>(k-(n-1)/2)*gap);
@@ -713,6 +714,84 @@ function iceFx(it,fx,k,home){ // 뚜껑 · 눕히기 · 마개 · 물줄기 · �
   F.stream.visible=wa>.02;if(F.stream.visible){const len=1.5*wa;F.stream.scale.set(1,len,1);F.stream.position.set(hole.x,hole.y+1.5-len/2,hole.z)}
   const now=performance.now()/1000;F.drops.forEach((d,i)=>{const ph=(now*.9+i/F.drops.length)%1;d.visible=dr>.3;const s_=Math.max(.0001,dr*(1-ph*.6));d.scale.set(s_,s_*1.35,s_);d.position.set(hole.x+Math.sin(i*2.1)*.02,hole.y-.04-ph*ph*.9,hole.z)});
 }
+
+// ===== DANGER DASH: 실제 카드 디자인, 아이폰, 앱 화면, 말 이동 =====
+const _tl=new THREE.TextureLoader();
+function ddTex(src){const t=_tl.load(src);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+function rrShape(w,h,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+function rrPlane(w,h,r){const g=new THREE.ShapeGeometry(rrShape(w,h,r),12);const p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i)/w+.5,p.getY(i)/h+.5);return g}
+function ddSetup(it){
+  const g=it.groups,holder=it.model.children[0];it.dd={};const D=it.dd;
+  // 1) 모델의 흰 카드·색 띠는 숨기고, 실제 인쇄 카드로 다시 놓는다
+  ['card','bandR','bandY','bandB','bandG'].forEach(n=>{if(g[n])g[n].obj.visible=false});
+  const back=ddTex('img/dd/hz-back.webp'),side=new THREE.MeshStandardMaterial({color:'#f4f1ea',roughness:.8});
+  const cw=.17,ch=.237,th=.0026;
+  const cardMesh=(front,bk)=>{const m=new THREE.Group();
+    const f=new THREE.Mesh(rrPlane(cw,ch,.014),new THREE.MeshStandardMaterial({map:front,roughness:.55,transparent:true,alphaTest:.02}));f.rotation.x=-Math.PI/2;f.position.y=th/2+.0002;m.add(f);
+    const b=new THREE.Mesh(rrPlane(cw,ch,.014),new THREE.MeshStandardMaterial({map:bk||back,roughness:.6,transparent:true,alphaTest:.02}));b.rotation.x=Math.PI/2;b.position.y=-th/2-.0002;m.add(b);
+    const e=new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(cw*.995,ch*.995,.013),{depth:th,bevelEnabled:false,curveSegments:6}),side);e.rotation.x=-Math.PI/2;e.position.y=-th/2;m.add(e);
+    m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});return m};
+  D.cardMesh=cardMesh;
+  const kinds=[['drone',[-.43,-.40],.18],['gas',[.43,-.40],-.12],['mine',[.43,.42],.1],['siren',[-.43,.42],-.2]];
+  D.decks={};kinds.forEach(([k,[x,z],r])=>{const deck=new THREE.Group();const n=7;
+    for(let i=0;i<n;i++){const c=cardMesh(i===n-1?ddTex(`img/dd/hz-${k}.webp`):back);c.position.set((Math.sin(i*7.1))*.004,.034+th*i+th/2,(Math.cos(i*5.3))*.004);c.rotation.y=(Math.sin(i*3.7))*.05;deck.add(c)}
+    deck.position.set(x,0,z);deck.rotation.y=r;holder.add(deck);D.decks[k]=deck});
+  // 날아가 폰에 닿는 카드 한 장
+  const fly=cardMesh(ddTex('img/dd/hz-drone.webp'));fly.visible=false;holder.add(fly);D.fly=fly;
+  // 미션 카드 3장 부채꼴
+  const mw=.17,mh=mw*447/512;const ms=new THREE.Group();['drone','gas','mine'].forEach((k,i)=>{const m=new THREE.Mesh(rrPlane(mw,mh,.012),new THREE.MeshStandardMaterial({map:ddTex(`img/dd/ms-${k}.webp`),roughness:.55,transparent:true,alphaTest:.02}));m.rotation.set(-Math.PI/2,0,(i-1)*.28);m.position.set((i-1)*.07,.036+i*.002,Math.abs(i-1)*.012);m.receiveShadow=true;ms.add(m)});
+  ms.position.set(0,0,.52);holder.add(ms);D.missions=ms;
+  // 2) 아이폰: 모델의 폰 화면 자리를 그대로 이어받아 실제 비율·둥근 모서리·다이내믹 아일랜드로
+  ['phoneFrame','screen'].forEach(n=>{if(g[n])g[n].obj.visible=false});
+  if(g.phone){g.phone.obj.traverse(o=>{if(o.isMesh){o.geometry.computeBoundingBox();const b=o.geometry.boundingBox;if(b.max.y>.12)o.visible=false}})}
+  const sc=g.screen?.mesh;let cx=0,cy=.31,cz=-.0225,tilt=Math.atan2(.083,.304);
+  if(sc){sc.geometry.computeBoundingBox();const b=sc.geometry.boundingBox;cx=(b.min.x+b.max.x)/2;cy=(b.min.y+b.max.y)/2;cz=(b.min.z+b.max.z)/2;tilt=Math.atan2(b.max.z-b.min.z,b.max.y-b.min.y)}
+  const PW=.74,PH=.345,PD=.03,R=.06;
+  const ip=new THREE.Group();
+  const frameM=new THREE.MeshPhysicalMaterial({color:'#c9c3bb',metalness:.85,roughness:.28,clearcoat:.4});
+  const body=new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(PW,PH,R),{depth:PD,bevelEnabled:true,bevelThickness:.004,bevelSize:.004,bevelSegments:3,curveSegments:18}),frameM);body.position.z=-PD;body.castShadow=true;ip.add(body);
+  const glass=new THREE.Mesh(rrPlane(PW-.004,PH-.004,R-.002),new THREE.MeshPhysicalMaterial({color:'#050608',roughness:.12,clearcoat:1,clearcoatRoughness:.05}));glass.position.z=.0046;ip.add(glass);
+  const scr=['home','scan','quiz','result'].map(n=>ddTex(`img/dd/app-${n}.webp`));D.scr=scr;
+  const SW=PW-.036,SH=PH-.036;const screenM=new THREE.MeshBasicMaterial({map:scr[0],toneMapped:false});
+  const screen=new THREE.Mesh(rrPlane(SW,SH,R-.016),screenM);screen.position.z=.0050;ip.add(screen);D.screenM=screenM;
+  const isl=new THREE.Mesh(rrPlane(.026,.082,.013),new THREE.MeshBasicMaterial({color:'#000'}));isl.position.set(-SW/2+.03,0,.0054);ip.add(isl);
+  const btn=new THREE.Mesh(new THREE.BoxGeometry(.05,.006,.008),frameM);btn.position.set(.12,PH/2+.004,-PD/2);ip.add(btn);
+  const btn2=btn.clone();btn2.position.x=-.02;btn2.scale.x=.7;ip.add(btn2);
+  const piv=new THREE.Group();ip.position.set(cx,cy,cz);ip.rotation.x=-tilt;piv.add(ip);holder.add(piv);D.piv=piv;D.ip=ip;
+  // 독도 함께 돈다: 독을 같은 축(가운데)에 붙인다
+  if(g.dock){D.dock=g.dock.obj}
+  // 3) 캐릭터 말: 재질별로 섞여 있는 메쉬를 캐릭터 단위로 나눠 각자 움직이게
+  const C={dronie:[-.69,.03],renie:[.69,.26],gaspie:[0,.6],minie:[.24,-.69]};const keys=Object.keys(C);
+  const pieces={};keys.forEach(k=>{const gr=new THREE.Group();gr.userData.c=C[k];holder.add(gr);pieces[k]=gr});
+  ['dronie','dronieP','eye','renie','renieD','gaspie','minie','minieB'].forEach(n=>{const q=g[n];if(!q)return;q.obj.updateMatrixWorld(true);
+    q.obj.traverse(m=>{if(!m.isMesh||m.isInstancedMesh)return;const geo=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();const p=geo.attributes.position;const buckets=keys.map(()=>[]);
+      for(let t=0;t<p.count;t+=3){const x=(p.getX(t)+p.getX(t+1)+p.getX(t+2))/3,z=(p.getZ(t)+p.getZ(t+1)+p.getZ(t+2))/3;let bi=-1,bd=.06;keys.forEach((k,i)=>{const d=(x-C[k][0])**2+(z-C[k][1])**2;if(d<bd){bd=d;bi=i}});if(bi>=0)buckets[bi].push(t)}
+      buckets.forEach((arr,i)=>{if(!arr.length)return;const ng=new THREE.BufferGeometry();for(const an in geo.attributes){const A=geo.attributes[an],sz=A.itemSize,out=new Float32Array(arr.length*3*sz);let o=0;arr.forEach(t=>{for(let v=0;v<3;v++)for(let c=0;c<sz;c++)out[o++]=A.getComponent(t+v,c)});ng.setAttribute(an,new THREE.BufferAttribute(out,sz))}
+        const mm=new THREE.Mesh(ng,m.material);mm.castShadow=true;mm.applyMatrix4(m.matrixWorld.clone().premultiply(new THREE.Matrix4().copy(holder.matrixWorld).invert()));pieces[keys[i]].add(mm)});
+      m.visible=false})});
+  D.pieces=pieces;D.t0=performance.now()/1000;
+}
+// 말이 따라 도는 사각 트랙(둥근 모서리) 위의 위치
+function ddPath(u){const L=.69,r=.12,side=2*(L-r),arc=Math.PI*r/2,per=4*(side+arc);let s=((u%1)+1)%1*per;
+  const segs=[[[-L+r,-L],[L-r,-L]],[[L,-L+r],[L,L-r]],[[L-r,L],[-L+r,L]],[[-L,L-r],[-L,-L+r]]],cs=[[L-r,-L+r,-Math.PI/2],[L-r,L-r,0],[-L+r,L-r,Math.PI/2],[-L+r,-L+r,Math.PI]];
+  for(let i=0;i<4;i++){if(s<side){const [a,b]=segs[i],f=s/side;return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}s-=side;if(s<arc){const [ox,oz,a0]=cs[i],an=a0+s/arc*Math.PI/2;return [ox+r*Math.cos(an),oz+r*Math.sin(an)]}s-=arc}return [-L+r,-L]}
+function ddParam(x,z){let best=0,bd=1e9;for(let i=0;i<400;i++){const [px,pz]=ddPath(i/400),d=(px-x)**2+(pz-z)**2;if(d<bd){bd=d;best=i/400}}return best}
+function ddFx(it,fx,k,home){const D=it.dd;if(!D)return;const st=it.st,v=(key,d=0)=>sm(st,'d_'+key,home?d:(fx[key]??d),k);
+  const now=performance.now()/1000-D.t0,spin=v('spin'),scan=v('scan'),play=v('play');
+  // 독 회전
+  st.dang=(st.dang||0)+spin*.012;const ang=st.dang*(1);if(D.piv)D.piv.rotation.y=ang;if(D.dock)D.dock.rotation.y=ang;
+  if(spin<.05&&Math.abs(st.dang%(Math.PI*2))>.001){st.dang+=(Math.round(st.dang/(Math.PI*2))*Math.PI*2-st.dang)*.04}
+  // 화면: 스캔 장면에서는 카드가 폰에 닿고 → 스캔 → 퀴즈 → 결과
+  let si=0,cardK=0;if(scan>.5){const T=5.2,ph=(now%T)/T;cardK=ph<.28?ph/.28:ph<.36?1:ph<.5?1-(ph-.36)/.14:0;si=ph<.3?0:ph<.42?1:ph<.78?2:3}
+  if(D.screenM&&D.screenM.map!==D.scr[si]){D.screenM.map=D.scr[si];D.screenM.needsUpdate=true}
+  const f=D.fly;f.visible=scan>.3;if(f.visible){const e=cardK<.5?2*cardK*cardK:1-Math.pow(-2*cardK+2,2)/2;const a=new THREE.Vector3(-.43,.06,-.40),ip=D.ip,b=new THREE.Vector3(ip.position.x-.12,ip.position.y-.02,ip.position.z+.12);
+    f.position.lerpVectors(a,b,e);f.position.y+=Math.sin(Math.PI*e)*.18;f.rotation.set(-Math.PI/2*e*.92+0,0,0);f.rotation.x=(Math.PI/2-.3)*e;f.rotation.y=.18*(1-e)}
+  // 말: 플레이 장면에서 칸을 따라 한 칸씩 깡총
+  const P=D.pieces;let i=0;for(const kk in P){const gr=P[kk],[cx,cz]=gr.userData.c;if(gr.userData.u0==null)gr.userData.u0=ddParam(cx,cz);
+    const sp=.9+i*.13,tt=now*sp+i*.37,step=Math.floor(tt),fr=tt-step,hop=fr<.55?fr/.55:1;const du=play*(step*.035+(hop<1?hop*hop*(3-2*hop):1)*.035);
+    const [px,pz]=ddPath(gr.userData.u0+du*(i%2?1:1));gr.position.set((px-cx)*play,Math.max(0,Math.sin(Math.PI*Math.min(1,fr/.55)))*.07*play,(pz-cz)*play);
+    if(play<.02)gr.position.set(0,0,0);i++}
+}
 function applyFx(it,fx,k,focus,t,mode){
   const st=it.st;const id=it.p.id,g=it.groups;const home=mode==='home';
   if(id==='cartin'){const l=sm(st,'lift',fx.lift||0,k);if(!it.posed)cartPose(it,{d3:[0,.075*l]})}
@@ -720,6 +799,7 @@ function applyFx(it,fx,k,focus,t,mode){
   if(id==='balancerx'){const o=sm(st,'o',fx.open||0,k);['cap','gold'].forEach(n=>{const ob=g[n]?.obj;if(ob){ob.position.y=o*.7;ob.rotation.y=o*.6}})}
   if(id==='elizabeth'){const o=sm(st,'o',fx.open||0,k);if(g.upper)g.upper.obj.position.y=o*.55}
   if(id==='iceweep')iceFx(it,fx,k,home);
+  if(id==='dangerdash')ddFx(it,fx,k,home);
   if(it.lineup){const l=sm(st,'l',home?0:(fx.lineup||0),k);it.model.position.x=it.lineX[0]*l;it.lineup.forEach((w,q)=>{w.scale.setScalar(Math.max(.0001,l));w.rotation.y=reduce?0:Math.sin(t*.5+q)*.2*l})}
   if(id==='simpleus'){const c=sm(st,'c',fx.cup??(home?1:0),k),L=sm(st,'L',fx.light||0,k),pu=sm(st,'p',fx.punch||0,k),sh=sm(st,'s',fx.sheet||0,k),
       ins=sm(st,'i',fx.ins??1,k),stk=sm(st,'k',fx.stk??1,k),ld=sm(st,'d',fx.lid??1,k),fl=sm(st,'f',fx.flat||0,k),ho=sm(st,'h',fx.hole||0,k);
