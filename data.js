@@ -46,8 +46,8 @@ window.PROFILE = {
   manifesto: ['사람들이 무심코 하는 ', ['행동', 1], '에서 ', ['디자인', 0], '을 시작합니다. 매일 손이 닿는 물건을 다시 설계합니다.'],
   marks: [['MondeLapin', '산학 · 몽드라팡'], ['Elizabeth', '산학 · 엘리자베스'], ['BalanceRX', '산학 · 밸런스알엑스'], ['Simpleus', '산학 · 심플어스'], ['대한민국디자인전람회', '은상 · 2026'], ['IBDA', '특별상 · 2026'], ['강원디자인어워드', '특선 · 2026'], ['Pin-up Award', 'Finalist · 2026']],
   skills: [
-    ['3D · Render · CAD', '3D', [['Rhino', 'rhinoceros', 1], ['KeyShot', 'keyshot', 1], ['D5 Render', 'd5'], ['AutoCAD', 'autocad'], ['3D Printing', '3D']]],
-    ['Graphic · Motion', '2D', [['Photoshop', 'adobephotoshop', 1], ['Illustrator', 'adobeillustrator'], ['Figma', 'figma', 1], ['InDesign', 'adobeindesign'], ['After Effects', 'adobeaftereffects'], ['Premiere Pro', 'adobepremierepro']]],
+    ['3D · Render · CAD', '3D', [['Rhino', 'rhinoceros'], ['KeyShot', 'keyshot'], ['D5 Render', 'd5'], ['AutoCAD', 'autocad'], ['3D Printing', '3D']]],
+    ['Graphic · Motion', '2D', [['Photoshop', 'adobephotoshop'], ['Illustrator', 'adobeillustrator'], ['Figma', 'figma'], ['InDesign', 'adobeindesign'], ['After Effects', 'adobeaftereffects'], ['Premiere Pro', 'adobepremierepro']]],
     ['Web · Game', 'Dev', [['VS Code', 'visualstudiocode'], ['Unity', 'unity'], ['GameMaker Studio', 'gamemaker']]],
     ['AI', 'AI', [['Claude', 'claude'], ['Claude Code', 'claudecode'], ['ChatGPT', 'openai'], ['Gemini', 'googlegemini'], ['Manus', 'manus']], 'sub'],
   ],
