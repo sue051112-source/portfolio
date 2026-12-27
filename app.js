@@ -862,7 +862,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener
  const done=()=>{box.remove();document.body.classList.remove('intro','intro2');if(HL){HL.style.opacity=''}};
  if(reduce||sessionStorage.getItem('ysbIntro4')||!HL){done();return}try{sessionStorage.setItem('ysbIntro4','1')}catch(e){}
  document.body.classList.add('intro','intro2');HL.style.opacity='0';
- const NS='http://www.w3.org/2000/svg',W=innerWidth,H=innerHeight,sv=document.getElementById('introsvg');sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const NS='http://www.w3.org/2000/svg',W=box.clientWidth||innerWidth,H=box.clientHeight||innerHeight,sv=document.getElementById('introsvg');sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.setAttribute('preserveAspectRatio','none');
  const g=document.getElementById('ig'),F=document.getElementById('ipFull'),Sh=document.getElementById('ipShow'),C=document.getElementById('ipCon');if(C)C.remove();
  const LET=Sh.getAttribute('d').replace(/^M\s*52\s+92\s*/,'');
  const tw=Math.min(W*.42,460),s=tw/220,tx=W/2-(52+110)*s,ty=H/2-102*s;g.setAttribute('transform',`translate(${tx} ${ty}) scale(${s})`);
@@ -873,7 +873,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener
  const tmp=document.createElementNS(NS,'path');tmp.setAttribute('d',`M${xl.toFixed(1)} 112 L-30 112 C 14 112, 42 102, 52 92`);g.appendChild(tmp);const a=tmp.getTotalLength();tmp.remove();
  const SN=Math.max(160,a*.3);
  // 헤더 로고 자리에서 다시 쓰는 작은 선
- const hm=HL.getScreenCTM(),g2=document.createElementNS(NS,'g');g2.setAttribute('transform',`translate(${hm.e} ${hm.f}) scale(${hm.a})`);
+ const hm=HL.getScreenCTM(),g2=document.createElementNS(NS,'g');const place=()=>{const m=HL.getScreenCTM(),r=sv.getBoundingClientRect();g2.setAttribute('transform',`translate(${m.e-r.left} ${m.f-r.top}) scale(${m.a})`)};place();
  const hx=(-30-hm.e)/hm.a,F2=document.createElementNS(NS,'path'),S2=document.createElementNS(NS,'path');
  F2.setAttribute('d',`M${hx.toFixed(1)} 112 L-10 112 C 22 112, 44 100, 52 92 ${LET}`);S2.setAttribute('d',HL.getAttribute('d'));
  [F2,S2].forEach(p=>{p.setAttribute('fill','none');p.setAttribute('stroke','#111214');p.setAttribute('stroke-width',12);p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');p.style.opacity=0;g2.appendChild(p)});sv.appendChild(g2);
@@ -886,7 +886,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener
   else if(t<T1+T2){seg(F,L,0,0);seg(Sh,lt,0,lt)}
   else if(t<T1+T2+T3){const k=(t-T1-T2)/T3;seg(Sh,lt,0,0);seg(F,L,a+ein(k)*(L-a),a+lt+eout(Math.min(1,k*1.25))*(L-a-lt))}
   else if(t<T1+T2+T3+T4){seg(F,L,0,0);if(!bg){bg=true;box.style.background='rgba(255,255,255,0)'}
-   const k=(t-T1-T2-T3)/T4,hd=pen(k)*L2;seg(F2,L2,hd-SN2,hd);seg(S2,lt2,0,hd-a2);if(k>.7)document.body.classList.remove('intro2')}
+   place();const k=(t-T1-T2-T3)/T4,hd=pen(k)*L2;seg(F2,L2,hd-SN2,hd);seg(S2,lt2,0,hd-a2);if(k>.7)document.body.classList.remove('intro2')}
   else{HL.style.opacity='';document.body.classList.remove('intro2');box.style.transition='opacity .2s';box.classList.add('out');setTimeout(done,220);return}
   requestAnimationFrame(f)};
  setTimeout(()=>requestAnimationFrame(f),180)})();
