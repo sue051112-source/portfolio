@@ -857,35 +857,34 @@ const set=o=>{document.body.classList.toggle('menu',o);b.setAttribute('aria-expa
 b.addEventListener('click',()=>set(!document.body.classList.contains('menu')));m.addEventListener('click',e=>{if(e.target.closest('a')||e.target===m)set(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener('hashchange',()=>set(false));})();
 
-// 인트로: 둥근 선이 왼쪽에서 들어와 ysb를 쓰고, 멈췄다가 선으로 풀려 왼쪽 위 로고를 쓴다
+// 인트로: 둥근 선이 왼쪽에서 들어와 끊김 없이 ysb를 쓰고, 잠깐 멈춘 뒤 그 글씨 그대로 왼쪽 위 로고 자리로 줄어들며 들어간다
 ;(()=>{const box=document.getElementById('intro');if(!box)return;const HL=document.getElementById('hlp');
- const done=()=>{box.remove();document.body.classList.remove('intro','intro2');if(HL){HL.style.strokeDasharray='';HL.style.strokeDashoffset=''}};
- if(reduce||sessionStorage.getItem('ysbIntro2')||!HL){done();return}try{sessionStorage.setItem('ysbIntro2','1')}catch(e){}
- document.body.classList.add('intro','intro2');
+ const done=()=>{box.remove();document.body.classList.remove('intro','intro2');if(HL){HL.style.strokeDasharray='';HL.style.strokeDashoffset='';HL.style.opacity=''}};
+ if(reduce||sessionStorage.getItem('ysbIntro3')||!HL){done();return}try{sessionStorage.setItem('ysbIntro3','1')}catch(e){}
+ document.body.classList.add('intro','intro2');HL.style.opacity='0';
  const W=innerWidth,H=innerHeight,sv=document.getElementById('introsvg');sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const g=document.getElementById('ig'),F=document.getElementById('ipFull'),Sh=document.getElementById('ipShow'),C=document.getElementById('ipCon');
- const tw=Math.min(W*.42,460),s=tw/220,tx=W/2-(52+110)*s,ty=H/2-102*s;g.setAttribute('transform',`translate(${tx} ${ty}) scale(${s})`);
- const xl=(-60-tx)/s;F.setAttribute('d',`M${xl.toFixed(1)} 118 L-60 118 C 0 118, 30 112, 52 92 `+Sh.getAttribute('d').slice(7));
- const bw=10;F.setAttribute('stroke-width',bw);Sh.setAttribute('stroke-width',bw);
- const L=F.getTotalLength(),lt=Sh.getTotalLength(),a=L-lt;
- const hlL=HL.getTotalLength();HL.style.strokeDasharray=`0.001 ${hlL*2}`;
- const pe=Sh.getPointAtLength(lt),sx=tx+pe.x*s,sy=ty+pe.y*s;
- const hm=HL.getScreenCTM(),p0=HL.getPointAtLength(0),ex=hm.a*p0.x+hm.c*p0.y+hm.e,ey=hm.b*p0.x+hm.d*p0.y+hm.f;
- C.setAttribute('d',`M${sx} ${sy} C ${sx+W*.16} ${sy-H*.02}, ${ex+W*.12} ${ey+H*.34}, ${ex} ${ey}`);const CL=C.getTotalLength();
- const smallW=12*hm.a,bigW=bw*s,SN=Math.min(lt*.5,140);
- const io=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,ou=x=>1-Math.pow(1-x,3),cl=x=>Math.max(0,Math.min(1,x));
- const seg=(el,len,s0,e0)=>{const s1=Math.max(0,Math.min(len,s0)),e1=Math.max(0,Math.min(len,e0));if(e1-s1<.3){el.style.opacity=0;return}el.style.opacity=1;el.style.strokeDasharray=`${e1-s1} ${len*3}`;el.style.strokeDashoffset=`${-s1}`};
- const T1=1500,T2=500,T3=1100,T4=900;let t0=0,bgOff=false;
+ const g=document.getElementById('ig'),F=document.getElementById('ipFull'),Sh=document.getElementById('ipShow'),C=document.getElementById('ipCon');if(C)C.remove();
+ const tw=Math.min(W*.42,460),s0=tw/220,tx0=W/2-(52+110)*s0,ty0=H/2-102*s0;
+ // 들어오는 선: 화면 왼쪽 밖에서 수평으로 와서 y 첫 획과 같은 방향(접선)으로 이어진다
+ const xl=(-80-tx0)/s0;
+ F.setAttribute('d',`M${xl.toFixed(1)} 112 L-30 112 C 14 112, 42 102, 52 92 `+Sh.getAttribute('d').replace(/^M\s*52\s+92\s*/,''));
+ const bw0=10,bw1=12;
+ const L=F.getTotalLength(),lt=Sh.getTotalLength(),a=L-lt,SN=Math.max(160,a*.35);
+ const hm=HL.getScreenCTM(),s1=hm.a,tx1=hm.e,ty1=hm.f;
+ const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, pen=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+ const seg=(el,len,a0,b0)=>{const p=Math.max(0,Math.min(len,a0)),q=Math.max(0,Math.min(len,b0));if(q-p<.3){el.style.opacity=0;return}el.style.opacity=1;el.style.strokeDasharray=`${q-p} ${len*3}`;el.style.strokeDashoffset=`${-p}`};
+ const put=(k)=>{const s=s0+(s1-s0)*k,tx=tx0+(tx1-tx0)*k,ty=ty0+(ty1-ty0)*k,w=bw0+(bw1-bw0)*k;g.setAttribute('transform',`translate(${tx} ${ty}) scale(${s})`);F.setAttribute('stroke-width',w);Sh.setAttribute('stroke-width',w)};
+ put(0);
+ const T1=1500,T2=420,T3=1000;let t0=0,bg=false;
  const f=now=>{if(!t0)t0=now;const t=now-t0;
-  if(t<T1){const hd=io(t/T1)*L;seg(F,L,hd-SN,hd);seg(Sh,lt,0,hd-a);seg(C,CL,0,0)}
-  else if(t<T1+T2){seg(F,L,L-1,L);F.style.opacity=0;seg(Sh,lt,0,lt)}
-  else if(t<T1+T2+T3){const k=io((t-T1-T2)/T3),tail=k*lt,hd=k*CL;F.style.opacity=0;seg(Sh,lt,tail,lt);seg(C,CL,0,hd);C.setAttribute('stroke-width',bigW+(smallW-bigW)*Math.pow(k,.7));
-   if(!bgOff&&k>.62){bgOff=true;box.style.background='rgba(255,255,255,0)'}}
-  else if(t<T1+T2+T3+T4){const k=io((t-T1-T2-T3)/T4);seg(Sh,lt,0,0);seg(C,CL,k*CL,CL);C.setAttribute('stroke-width',smallW);const w=k*hlL;HL.style.strokeDasharray=`${Math.max(.001,w)} ${hlL*2}`;
-   if(k>.55)document.body.classList.remove('intro2')}
-  else{HL.style.strokeDasharray=`${hlL} ${hlL*2}`;seg(C,CL,0,0);document.body.classList.remove('intro2');box.classList.add('out');setTimeout(done,450);return}
+  if(t<T1){const hd=pen(t/T1)*L;seg(F,L,hd-SN,hd);seg(Sh,lt,0,hd-a)}
+  else if(t<T1+T2){F.style.opacity=0;seg(Sh,lt,0,lt)}
+  else if(t<T1+T2+T3){const k=io((t-T1-T2)/T3);put(k);
+   if(!bg&&k>.4){bg=true;box.style.background='rgba(255,255,255,0)'}
+   if(k>.9)document.body.classList.remove('intro2')}
+  else{put(1);HL.style.opacity='';HL.style.strokeDasharray='';document.body.classList.remove('intro2');box.style.transition='opacity .25s';box.classList.add('out');setTimeout(done,260);return}
   requestAnimationFrame(f)};
- setTimeout(()=>requestAnimationFrame(f),200)})();
+ setTimeout(()=>requestAnimationFrame(f),180)})();
 
 // 흰 배경 이미지는 패널 배경과 곱하기 합성해 사각형 테두리가 보이지 않게
 ;(()=>{const S=new Set(window.WBIMG||[]),C=new Set(window.CUTIMG||[]);const tag=img=>{const m=(img.getAttribute('src')||'').match(/img\/([^/]+)\.webp/);if(!m)return;if(S.has(m[1]))img.classList.add('wb');if(C.has(m[1])){img.classList.add('cut');img.parentElement&&img.parentElement.classList.add('hascut')}};
