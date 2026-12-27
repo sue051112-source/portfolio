@@ -677,4 +677,4 @@ window.PROC = {
     ''] },
 };
 /* 이미지 출처 표시. 확인된 것만 적는다. ai = AI로 생성한 이미지 */
-window.IMGSRC = { 'simp-thumb': 'ai', 'hx-simp': 'ai', 'cart-main': 'ai', 'hx-cart': 'ai', 'hx-og': 'ai', 'hx-dd': 'ai', 'hx-ice': 'ai', 'hx-eliz': 'ai', 'hx-sl': 'ai' };
+window.IMGSRC = { 'simp-thumb': 'ai', 'hx-simp': 'ai', 'cart-main': 'ai', 'hx-og': 'ai', 'hx-ice': 'ai', 'hx-eliz': 'ai' };
