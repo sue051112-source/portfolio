@@ -558,12 +558,12 @@ function route(first){
   if(m){const i=P.findIndex(p=>p.id===m[1]);
     if(i>=0){if(S.mode==='case'&&S.cur===i)return;
       const go=()=>{if(S.mode==='home')S.homeScroll=scrollY;S.drag.on=false;S.drag.rx=S.drag.ry=S.drag.vx=0;S.mode='case';S.cur=i;S.lastCase=i;S.fs=undefined;
-        document.body.classList.add('case');$('#back').hidden=false;renderCase(i);scrollTo(0,0);document.title=`${P[i].title} — 윤서빈 포트폴리오`;
+        document.body.classList.add('case');$('#back').hidden=false;renderCase(i);scrollTo(0,0);document.title=`${P[i].title} — 윤서빈 Portfolio`;
         ensure(i).then(it=>{if(it&&S.cur===i)swapHi(it)})};
       first?go():swap(go);return}
     history.replaceState(null,'','#works');}
   const sec=m?'works':location.hash.slice(1);
-  const goHome=()=>{const was=S.mode;S.mode='home';S.cur=-1;document.body.classList.remove('case','case-flat','case-no3d');$('#back').hidden=true;document.title='윤서빈 — Industrial & Product Designer';
+  const goHome=()=>{const was=S.mode;S.mode='home';S.cur=-1;document.body.classList.remove('case','case-flat','case-no3d');$('#back').hidden=true;document.title='윤서빈 Portfolio';
     ['--tint','--pbg'].forEach(v=>document.documentElement.style.removeProperty(v));
     requestAnimationFrame(()=>{
       if(was==='case'&&(sec==='works'||!sec)&&S.lastCase>=0){const el=$(`#acc .ac[data-id="${P[S.lastCase].id}"]`);if(el){const r=el.getBoundingClientRect();scrollTo(0,r.top+scrollY-(innerHeight-Math.min(r.height,innerHeight))/2);return}}
