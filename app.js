@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const PR=window.PROFILE;
@@ -166,6 +167,7 @@ function mk(s={}){
   if(s.chrome){const m=new THREE.MeshPhysicalMaterial({color:'#ffffff',metalness:1,roughness:.035,envMapIntensity:.62});m.userData.chrome=1;return m}
   if(s.glass) return glassMat(s.c||'#ffffff',.22);
   if(s.see) return new THREE.MeshStandardMaterial({color:s.c||'#cfe6f2',roughness:.1,metalness:0,transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide});
+  if(s.jelly){const m=new THREE.MeshPhysicalMaterial({color:s.c,roughness:.42,clearcoat:.75,clearcoatRoughness:.15,sheen:1,sheenColor:new THREE.Color('#ffffff'),sheenRoughness:.35,transmission:.72,thickness:1.1,ior:1.41,attenuationColor:new THREE.Color(s.ac||s.c),attenuationDistance:1.4,envMapIntensity:1.35,side:THREE.FrontSide});m.emissive=new THREE.Color(s.c).multiplyScalar(.07);return m}
   if(s.pastel) return new THREE.MeshPhysicalMaterial({side:THREE.DoubleSide,vertexColors:true,roughness:s.r??.12,clearcoat:1,clearcoatRoughness:.08,sheen:.4,sheenColor:new THREE.Color("#fff")});
   const m=new THREE.MeshPhysicalMaterial({color:s.c||'#ddd',roughness:s.r??.45,metalness:s.m||0,clearcoat:s.cc||0,clearcoatRoughness:.25,sheen:s.sheen||0,sheenColor:new THREE.Color('#fff'),envMapIntensity:s.env||1,side:THREE.DoubleSide});
   if(s.glow){m.emissive=new THREE.Color(s.c).multiplyScalar(s.glow);m.sheenRoughness=.6}
@@ -219,13 +221,15 @@ function iceSetup(it,shape){ // 얼음 형태 하나만 보이게, 얼음 안에
     m4.makeScale(r,r,r).setPosition(x*.48,.15+rnd()*.56,z*.25);im.setMatrixAt(i,m4)}
   im.renderOrder=3;
   const bg=new THREE.Group();bg.name='bubbles';bg.add(im);holder.add(bg);g.bubbles={obj:bg,mesh:im,mat};
-  if(g.body){ // 몸체 물방울: 사진처럼 표면에 맺힌 반구
+  if(false&&g.body){ // 몸체 물방울(꺼둠: 기포처럼 보여서): 사진처럼 표면에 맺힌 반구
     const bm=g.body.mesh,bp=bm.geometry.attributes.position,bn=bm.geometry.attributes.normal,ix=bm.geometry.index,tris=ix?ix.count/3:bp.count/3;
     const dn=140,dm=new THREE.InstancedMesh(new THREE.SphereGeometry(1,16,10,0,Math.PI*2,0,Math.PI/2),fresnelGlass({base:.12,edge:.85,pow:1.6,env:3.2}),dn);
     const q=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0),v=new THREE.Vector3(),nn=new THREE.Vector3();let kk=0,gd=0;
     while(kk<dn&&gd++<dn*60){const t=Math.floor(rnd()*tris)*3,i0=ix?ix.getX(t):t;v.fromBufferAttribute(bp,i0);if(v.y<-.86||v.y>.07)continue;nn.fromBufferAttribute(bn,i0).normalize();if(nn.y<-.6)continue;
       const s=.006+.022*Math.pow(rnd(),2.5);q.setFromUnitVectors(up,nn);m4.compose(v,q,new THREE.Vector3(s,s*.75,s));dm.setMatrixAt(kk++,m4)}
     dm.count=kk;dm.renderOrder=4;dm.name='drops';g.body.obj.add(dm)}
+  ['lid','body'].forEach(nm=>{if(!g[nm])return;g[nm].obj.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return; // CAD 면 사이 노멀이 끊겨 가장자리가 뜯긴 듯 번쩍이던 것: 정점 합치고 노멀을 다시 매끈하게
+    let ge=o.geometry.clone();ge.deleteAttribute('normal');if(ge.attributes.uv)ge.deleteAttribute('uv');ge=mergeVertices(ge,1e-3);ge.computeVertexNormals();o.geometry=ge})});
   holder.traverse(o=>{if(o.isMesh&&o.material&&o.material.userData&&o.material.userData.chrome)o.onBeforeRender=(rr,sc_,cam_,geo_,mat_)=>{const t=chromeEnv(rr);if(mat_.envMap!==t)mat_.envMap=t}});
   it.iceFx={drops:[],stream:null};
   const wm=new THREE.MeshPhysicalMaterial({color:'#bfe0ff',roughness:.05,transparent:true,opacity:.75,clearcoat:1,envMapIntensity:1.8});
@@ -696,12 +700,13 @@ function iceFx(it,fx,k,home){ // 뚜껑 · 눕히기 · 마개 · 물줄기 · �
   const st=it.st,g=it.groups,holder=it.model.children[0];if(!holder)return;
   const v=(key,d=0)=>sm(st,'i_'+key,home?d:(fx[key]??d),k);
   const lo=v('lineup'),o=v('open',home?0:1),w=v('away'),lie=v('lie'),pl=v('plug'),wa=v('water'),me=v('melt'),gn=v('gone'),tl=v('tilt'),dr=v('drip');
-  [g.lid,g.logo].forEach(q=>{if(!q)return;const L=q.obj;const sc=Math.max(.0001,1-w);L.visible=lo<.5&&sc>.02;L.position.set(o*.08,o*1.15+w*.4,-o*.22);L.rotation.set(-o*.32,0,-o*.12);L.scale.setScalar(sc)});
+  [g.lid,g.logo].forEach(q=>{if(!q)return;const L=q.obj;const sc=Math.max(.0001,1-w);L.visible=lo<.5&&sc>.02;L.position.set(o*.08,o*1.15+w*.4,-o*.22);L.rotation.set(-o*.32,0,-o*.12);const gr=q===g.lid?1.018:1;L.scale.set(sc*gr,sc,sc*gr)});
   holder.rotation.set(-tl*.42,tl*.35,-lie*1.98);holder.position.set(lie*.05,-lie*.22+tl*.02,0);
   if(g.plug){const P=g.plug.obj,pv=new THREE.Vector3(.523,-.776,0);P.rotation.set(0,0,pl*1.3);P.position.copy(pv).sub(pv.clone().applyEuler(P.rotation))}
   const sy=Math.max(.0001,(1-me*.6)*(1-gn)),sx=Math.max(.0001,(1-me*.16)*(1-gn));
   const iv=lo>.5||o>.15||w>.15; // 얼음은 뚜껑보다 커서 닫힌 상태에선 숨김
   ICE_KEYS.forEach(kk=>{const q=g['ice_'+kk];if(q){q.obj.scale.set(sx,sy,sx);q.obj.position.y=.1*(1-sy);if(kk==='point')q.obj.visible=iv}});
+  ['ball','insert'].forEach(nm=>{if(g[nm])g[nm].obj.visible=iv}); // 닫혀 있을 땐 속 부품이 뚜껑 가장자리로 비치지 않게
   if(g.bubbles){g.bubbles.obj.scale.set(sx,sy,sx);g.bubbles.obj.position.y=.1*(1-sy);g.bubbles.obj.visible=iv}
   const F=it.iceFx;if(!F)return;holder.updateMatrix();
   const hole=new THREE.Vector3(0,-.96,0).applyMatrix4(holder.matrix);

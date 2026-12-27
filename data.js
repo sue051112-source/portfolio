@@ -375,7 +375,7 @@ window.PROJECTS = [
   line: '녹아도 흐르지 않는 얼음 괄사',
   web: { url: 'https://lceweep.vercel.app/', title: '실제 상품 페이지', lead: '제가 직접 만든 상품 페이지입니다. 제품 구조, 배수 방식, 부위별 사용법 순서로 보여 주고, 얼음이 녹은 뒤 스틸볼로 이어지는 차별점은 스크롤에 따라 형태가 바뀌게 했습니다. 데스크톱과 모바일 모두 대응합니다.', sec: ['Intro', 'Ice · Steel', 'Drain', 'Colors', 'How to use', 'Shop'], desk: ['ice-web-d1', 'ice-web-d2', 'ice-web-d3', 'ice-web-d4', 'ice-web-d5', 'ice-web-d6'], mob: ['ice-web-m1', 'ice-web-m2', 'ice-web-m4', 'ice-web-m5', 'ice-web-m6', 'ice-web-m7'] },
   model: 'models/iceweep.glb',
-  mats: { body: { c: '#f7c2cf', r: .5, sheen: .8, cc: .35, trans: .6 }, lid: { c: '#f7c2cf', r: .5, sheen: .8, cc: .35, trans: .6 }, plug: { clear: 1, c: '#fff6f8' }, insert: { c: '#f9c9d5', r: .35, sheen: .8, cc: .5, trans: .25 }, ball: { chrome: 1 }, ice_point: { ice: 1 }, ice_wide: { ice: 1 }, ice_curve: { ice: 1 }, ice_contour: { ice: 1 } },
+  mats: { body: { c: '#ffd2dd', ac: '#ff9fb8', jelly: 1 }, lid: { c: '#ffd2dd', ac: '#ff9fb8', jelly: 1 }, plug: { clear: 1, c: '#fff6f8' }, insert: { c: '#ffd9e2', ac: '#ffb0c4', jelly: 1 }, ball: { chrome: 1 }, ice_point: { ice: 1 }, ice_wide: { ice: 1 }, ice_curve: { ice: 1 }, ice_contour: { ice: 1 } },
   shots: [
     { cam: [26, 10, 5.2], at: [0, .2, 0], fx: { open: 1 }, k: 'Overview', h: '얼려 쓰는 데일리 아이스 괄사', p: '얼음과 스테인리스 볼을 한 몸체에 넣었습니다. 녹은 물은 얼굴로 흐르지 않고 몸체 안쪽으로 모입니다.', side: 'l' },
     { fb: ['ice_point'], view: [14, 16], fill: .7, fx: { open: 1, away: 1 }, focus: 'ice_point', k: 'Ice + Steel', h: '한 번은 얼음으로, 한 번은 볼로', p: '얼음 면으로 얼굴 전체를 쓸어내리고, 얼음이 다 녹으면 안에서 차가워진 20mm 스테인리스 볼로 눈가를 굴립니다.', side: 'r' },
