@@ -619,7 +619,7 @@ function stagePass(el,it,fill,az,el2,clear){
 }
 function frame(now){
   requestAnimationFrame(frame);
-  if(no3d)return;
+  if(no3d||document.body.classList.contains('intro')){lastT=0;return}
   try{frameInner(now)}catch(e){if(!errOnce){errOnce=true;console.error(e)}}
 }
 function frameInner(now){
@@ -673,7 +673,7 @@ function frameInner(now){
       if(v>.01){
         it.root.visible=true;setVis(it,v);applyFx(it,fx,kp,focus,t,'case');focusDim(it,focus,kp);
         it.model.rotation.y+=(S.drag.ry-it.model.rotation.y)*kp;it.model.rotation.x+=(S.drag.rx-it.model.rotation.x)*kp;
-        cam.position.copy(camP);cam.lookAt(camT);cam.setViewOffset(W,H,-S.off*W,-(S.riseY||0),W,H);cam.updateProjectionMatrix();
+        cam.position.copy(camP);cam.lookAt(camT);cam.setViewOffset(W,H,W<760?0:-S.off*W,-(S.riseY||0)+(W<760&&S.mode==='case'?(S.mobY=(S.mobY??0)+(((scrollY<H*.55)?-H*.2:H*.17)-(S.mobY??0))*.08):0),W,H);cam.updateProjectionMatrix();
         renderer.setViewport(0,0,W,H);renderer.setScissor(0,0,W,H);
         const dark=(fx.dark||0)*.86;amb.intensity=.18*(1-dark);key.intensity=1.5*(1-dark*.8);rim.intensity=.8*(1-dark*.7);scene.environmentIntensity=1-dark*.85;
         const dk=dark>.4;if(dk!==S.night){S.night=dk;document.body.classList.toggle('night',dk)}
@@ -894,7 +894,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener
    place();const k=(t-T1-T2-T3)/T4,hd=pen(k)*L2;seg(F2,L2,hd-SN2,hd);seg(S2,lt2,0,hd-a2);if(k>.7)document.body.classList.remove('intro2')}
   else{HL.style.opacity='';document.body.classList.remove('intro2');box.style.transition='opacity .2s';box.classList.add('out');setTimeout(done,220);return}
   requestAnimationFrame(f)};
- setTimeout(()=>requestAnimationFrame(f),180)})();
+ // 무거운 초기화(이미지 해독, 3D 준비)가 끝난 뒤 시작해야 선이 끊기지 않는다
+ let st=false;const go=()=>{if(st)return;st=true;requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(f)))};
+ const ready=()=>{const im=document.querySelector('#h7imgs img');const dec=im&&im.decode?im.decode().catch(()=>{}):Promise.resolve();Promise.race([Promise.all([dec,document.fonts?document.fonts.ready:0]),new Promise(r=>setTimeout(r,1200))]).then(()=>setTimeout(go,120))};
+ if(document.readyState==='complete')ready();else addEventListener('load',ready,{once:true});setTimeout(go,3000)})();
 
 // 흰 배경 이미지는 패널 배경과 곱하기 합성해 사각형 테두리가 보이지 않게
 ;(()=>{const S=new Set(window.WBIMG||[]),C=new Set(window.CUTIMG||[]);const tag=img=>{const m=(img.getAttribute('src')||'').match(/img\/([^/]+)\.webp/);if(!m)return;if(S.has(m[1]))img.classList.add('wb');if(C.has(m[1])){img.classList.add('cut');img.parentElement&&img.parentElement.classList.add('hascut')}};
