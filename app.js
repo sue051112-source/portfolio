@@ -857,32 +857,37 @@ const set=o=>{document.body.classList.toggle('menu',o);b.setAttribute('aria-expa
 b.addEventListener('click',()=>set(!document.body.classList.contains('menu')));m.addEventListener('click',e=>{if(e.target.closest('a')||e.target===m)set(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener('hashchange',()=>set(false));})();
 
-// 인트로: 둥근 선이 왼쪽에서 들어와 끊김 없이 ysb를 쓰고, 잠깐 멈춘 뒤 그 글씨 그대로 왼쪽 위 로고 자리로 줄어들며 들어간다
+// 인트로: 왼쪽에서 들어온 선이 ysb를 쓰고, 끝을 오른쪽으로 쭉 당겨 풀려 나간 뒤, 왼쪽 위에서 다시 선이 나와 작은 로고를 쓴다
 ;(()=>{const box=document.getElementById('intro');if(!box)return;const HL=document.getElementById('hlp');
- const done=()=>{box.remove();document.body.classList.remove('intro','intro2');if(HL){HL.style.strokeDasharray='';HL.style.strokeDashoffset='';HL.style.opacity=''}};
- if(reduce||sessionStorage.getItem('ysbIntro3')||!HL){done();return}try{sessionStorage.setItem('ysbIntro3','1')}catch(e){}
+ const done=()=>{box.remove();document.body.classList.remove('intro','intro2');if(HL){HL.style.opacity=''}};
+ if(reduce||sessionStorage.getItem('ysbIntro4')||!HL){done();return}try{sessionStorage.setItem('ysbIntro4','1')}catch(e){}
  document.body.classList.add('intro','intro2');HL.style.opacity='0';
- const W=innerWidth,H=innerHeight,sv=document.getElementById('introsvg');sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const NS='http://www.w3.org/2000/svg',W=innerWidth,H=innerHeight,sv=document.getElementById('introsvg');sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const g=document.getElementById('ig'),F=document.getElementById('ipFull'),Sh=document.getElementById('ipShow'),C=document.getElementById('ipCon');if(C)C.remove();
- const tw=Math.min(W*.42,460),s0=tw/220,tx0=W/2-(52+110)*s0,ty0=H/2-102*s0;
- // 들어오는 선: 화면 왼쪽 밖에서 수평으로 와서 y 첫 획과 같은 방향(접선)으로 이어진다
- const xl=(-80-tx0)/s0;
- F.setAttribute('d',`M${xl.toFixed(1)} 112 L-30 112 C 14 112, 42 102, 52 92 `+Sh.getAttribute('d').replace(/^M\s*52\s+92\s*/,''));
- const bw0=10,bw1=12;
- const L=F.getTotalLength(),lt=Sh.getTotalLength(),a=L-lt,SN=Math.max(160,a*.35);
- const hm=HL.getScreenCTM(),s1=hm.a,tx1=hm.e,ty1=hm.f;
- const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, pen=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
- const seg=(el,len,a0,b0)=>{const p=Math.max(0,Math.min(len,a0)),q=Math.max(0,Math.min(len,b0));if(q-p<.3){el.style.opacity=0;return}el.style.opacity=1;el.style.strokeDasharray=`${q-p} ${len*3}`;el.style.strokeDashoffset=`${-p}`};
- const put=(k)=>{const s=s0+(s1-s0)*k,tx=tx0+(tx1-tx0)*k,ty=ty0+(ty1-ty0)*k,w=bw0+(bw1-bw0)*k;g.setAttribute('transform',`translate(${tx} ${ty}) scale(${s})`);F.setAttribute('stroke-width',w);Sh.setAttribute('stroke-width',w)};
- put(0);
- const T1=1500,T2=420,T3=1000;let t0=0,bg=false;
- const f=now=>{if(!t0)t0=now;const t=now-t0;
-  if(t<T1){const hd=pen(t/T1)*L;seg(F,L,hd-SN,hd);seg(Sh,lt,0,hd-a)}
-  else if(t<T1+T2){F.style.opacity=0;seg(Sh,lt,0,lt)}
-  else if(t<T1+T2+T3){const k=io((t-T1-T2)/T3);put(k);
-   if(!bg&&k>.4){bg=true;box.style.background='rgba(255,255,255,0)'}
-   if(k>.9)document.body.classList.remove('intro2')}
-  else{put(1);HL.style.opacity='';HL.style.strokeDasharray='';document.body.classList.remove('intro2');box.style.transition='opacity .25s';box.classList.add('out');setTimeout(done,260);return}
+ const LET=Sh.getAttribute('d').replace(/^M\s*52\s+92\s*/,'');
+ const tw=Math.min(W*.42,460),s=tw/220,tx=W/2-(52+110)*s,ty=H/2-102*s;g.setAttribute('transform',`translate(${tx} ${ty}) scale(${s})`);
+ const xl=(-80-tx)/s,xr=(W+120-tx)/s;
+ F.setAttribute('d',`M${xl.toFixed(1)} 112 L-30 112 C 14 112, 42 102, 52 92 ${LET} C 210 110, 232 150, 282 146 L${xr.toFixed(1)} 146`);
+ F.setAttribute('stroke-width',10);Sh.setAttribute('stroke-width',10);
+ const L=F.getTotalLength(),lt=Sh.getTotalLength();
+ const tmp=document.createElementNS(NS,'path');tmp.setAttribute('d',`M${xl.toFixed(1)} 112 L-30 112 C 14 112, 42 102, 52 92`);g.appendChild(tmp);const a=tmp.getTotalLength();tmp.remove();
+ const SN=Math.max(160,a*.3);
+ // 헤더 로고 자리에서 다시 쓰는 작은 선
+ const hm=HL.getScreenCTM(),g2=document.createElementNS(NS,'g');g2.setAttribute('transform',`translate(${hm.e} ${hm.f}) scale(${hm.a})`);
+ const hx=(-30-hm.e)/hm.a,F2=document.createElementNS(NS,'path'),S2=document.createElementNS(NS,'path');
+ F2.setAttribute('d',`M${hx.toFixed(1)} 112 L-10 112 C 22 112, 44 100, 52 92 ${LET}`);S2.setAttribute('d',HL.getAttribute('d'));
+ [F2,S2].forEach(p=>{p.setAttribute('fill','none');p.setAttribute('stroke','#111214');p.setAttribute('stroke-width',12);p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');p.style.opacity=0;g2.appendChild(p)});sv.appendChild(g2);
+ const L2=F2.getTotalLength(),lt2=S2.getTotalLength(),a2=L2-lt2,SN2=Math.max(60,a2*.35);
+ const pen=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,ein=x=>x*x*x,eout=x=>1-Math.pow(1-x,3);
+ const seg=(el,len,p0,q0)=>{const p=Math.max(0,Math.min(len,p0)),q=Math.max(0,Math.min(len,q0));if(q-p<.3){el.style.opacity=0;return}el.style.opacity=1;el.style.strokeDasharray=`${q-p} ${len*3}`;el.style.strokeDashoffset=`${-p}`};
+ const T1=1500,T2=380,T3=820,T4=950;let t0=null,bg=false;
+ const f=now=>{if(t0===null)t0=now;const t=now-t0;
+  if(t<T1){const hd=pen(t/T1)*(a+lt);seg(F,L,hd-SN,hd);seg(Sh,lt,0,hd-a)}
+  else if(t<T1+T2){seg(F,L,0,0);seg(Sh,lt,0,lt)}
+  else if(t<T1+T2+T3){const k=(t-T1-T2)/T3;seg(Sh,lt,0,0);seg(F,L,a+ein(k)*(L-a),a+lt+eout(Math.min(1,k*1.25))*(L-a-lt))}
+  else if(t<T1+T2+T3+T4){seg(F,L,0,0);if(!bg){bg=true;box.style.background='rgba(255,255,255,0)'}
+   const k=(t-T1-T2-T3)/T4,hd=pen(k)*L2;seg(F2,L2,hd-SN2,hd);seg(S2,lt2,0,hd-a2);if(k>.7)document.body.classList.remove('intro2')}
+  else{HL.style.opacity='';document.body.classList.remove('intro2');box.style.transition='opacity .2s';box.classList.add('out');setTimeout(done,220);return}
   requestAnimationFrame(f)};
  setTimeout(()=>requestAnimationFrame(f),180)})();
 
