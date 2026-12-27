@@ -732,7 +732,7 @@ function ddSetup(it){
     const e=new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(cw*.995,ch*.995,.013),{depth:th,bevelEnabled:false,curveSegments:6}),side);e.rotation.x=-Math.PI/2;e.position.y=-th/2;m.add(e);
     m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});return m};
   D.cardMesh=cardMesh;
-  const kinds=[['drone',[-.43,-.40],.18],['gas',[.43,-.40],-.12],['mine',[.43,.42],.1],['siren',[-.43,.42],-.2]];
+  const kinds=[['gas',[-.43,-.40],.18],['drone',[.43,-.40],-.12],['siren',[.43,.42],.1],['mine',[-.43,.42],-.2]];
   D.decks={};kinds.forEach(([k,[x,z],r])=>{const deck=new THREE.Group();const n=7;
     for(let i=0;i<n;i++){const c=cardMesh(i===n-1?ddTex(`img/dd/hz-${k}.webp`):back);c.position.set((Math.sin(i*7.1))*.004,.034+th*i+th/2,(Math.cos(i*5.3))*.004);c.rotation.y=(Math.sin(i*3.7))*.05;deck.add(c)}
     deck.position.set(x,0,z);deck.rotation.y=r;holder.add(deck);D.decks[k]=deck});
@@ -772,7 +772,11 @@ function ddSetup(it){
   D.pieces=pieces;D.t0=performance.now()/1000;
 }
 // 말이 따라 도는 사각 트랙(둥근 모서리) 위의 위치
-function ddPath(u){const L=.69,r=.12,side=2*(L-r),arc=Math.PI*r/2,per=4*(side+arc);let s=((u%1)+1)%1*per;
+const TL=.71,CELL=2*TL/12,PER=8*TL;
+// 바깥 트랙 위 거리 s → 위치 (위쪽 줄 +x, 오른쪽 +z, 아래 -x, 왼쪽 -z; 모서리는 직각)
+function ddTrack(s){s=((s%PER)+PER)%PER;const d=2*TL;if(s<d)return[-TL+s,-TL];s-=d;if(s<d)return[TL,-TL+s];s-=d;if(s<d)return[TL-s,TL];s-=d;return[-TL,TL-s]}
+function ddTrackS(x,z){let best=0,bd=1e9;for(let i=0;i<48;i++){const[px,pz]=ddTrack(i*CELL),d=(px-x)**2+(pz-z)**2;if(d<bd){bd=d;best=i*CELL}}return best}
+function _ddPath(u){const L=.69,r=.12,side=2*(L-r),arc=Math.PI*r/2,per=4*(side+arc);let s=((u%1)+1)%1*per;
   const segs=[[[-L+r,-L],[L-r,-L]],[[L,-L+r],[L,L-r]],[[L-r,L],[-L+r,L]],[[-L,L-r],[-L,-L+r]]],cs=[[L-r,-L+r,-Math.PI/2],[L-r,L-r,0],[-L+r,L-r,Math.PI/2],[-L+r,-L+r,Math.PI]];
   for(let i=0;i<4;i++){if(s<side){const [a,b]=segs[i],f=s/side;return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}s-=side;if(s<arc){const [ox,oz,a0]=cs[i],an=a0+s/arc*Math.PI/2;return [ox+r*Math.cos(an),oz+r*Math.sin(an)]}s-=arc}return [-L+r,-L]}
 function ddParam(x,z){let best=0,bd=1e9;for(let i=0;i<400;i++){const [px,pz]=ddPath(i/400),d=(px-x)**2+(pz-z)**2;if(d<bd){bd=d;best=i/400}}return best}
@@ -786,11 +790,18 @@ function ddFx(it,fx,k,home){const D=it.dd;if(!D)return;const st=it.st,v=(key,d=0
   if(D.screenM&&D.screenM.map!==D.scr[si]){D.screenM.map=D.scr[si];D.screenM.needsUpdate=true}
   const f=D.fly;f.visible=scan>.3;if(f.visible){const e=cardK<.5?2*cardK*cardK:1-Math.pow(-2*cardK+2,2)/2;const a=new THREE.Vector3(-.43,.06,-.40),ip=D.ip,b=new THREE.Vector3(ip.position.x-.12,ip.position.y-.02,ip.position.z+.12);
     f.position.lerpVectors(a,b,e);f.position.y+=Math.sin(Math.PI*e)*.18;f.rotation.set(-Math.PI/2*e*.92+0,0,0);f.rotation.x=(Math.PI/2-.3)*e;f.rotation.y=.18*(1-e)}
-  // 말: 플레이 장면에서 칸을 따라 한 칸씩 깡총
-  const P=D.pieces;let i=0;for(const kk in P){const gr=P[kk],[cx,cz]=gr.userData.c;if(gr.userData.u0==null)gr.userData.u0=ddParam(cx,cz);
-    const sp=.9+i*.13,tt=now*sp+i*.37,step=Math.floor(tt),fr=tt-step,hop=fr<.55?fr/.55:1;const du=play*(step*.035+(hop<1?hop*hop*(3-2*hop):1)*.035);
-    const [px,pz]=ddPath(gr.userData.u0+du*(i%2?1:1));gr.position.set((px-cx)*play,Math.max(0,Math.sin(Math.PI*Math.min(1,fr/.55)))*.07*play,(pz-cz)*play);
-    if(play<.02)gr.position.set(0,0,0);i++}
+  // 말: 실제 바깥 트랙(한 변 13칸)을 시계 방향으로, 한 명씩 차례로 주사위만큼 한 칸씩 깡총
+  const P=D.pieces,dt=Math.min(.05,Math.max(0,now-(D.lt??now)));D.lt=now;
+  if(play<.02){D.pt=0;for(const kk in P)P[kk].position.set(0,0,0);return}
+  D.pt=(D.pt||0)+dt*(play>.6?1:0);
+  const SEQ=[2,1,3,2,3,1],SUM=12,TURN=2.3,HOP=.42,N=4,pt=D.pt;let i=0;
+  for(const kk in P){const gr=P[kk],ud=gr.userData;if(ud.s0==null){const[cx,cz]=ud.c;ud.s0=ddTrackS(cx,cz);ud.base=ddTrack(ud.s0)}
+    // 이 말의 차례 수와 진행 중인 차례
+    const myT=pt/TURN-i;
+    const done=myT<0?0:Math.floor(myT/N),inTurn=myT<0?-1:(myT-done*N)*TURN;
+    let cells=Math.floor(done/6)*SUM;for(let j=0;j<done%6;j++)cells+=SEQ[(j+i*2)%6];
+    let h=0;if(inTurn>=0){const k=SEQ[(done+i*2)%6],hop=Math.floor(inTurn/HOP);if(hop<k){const f=(inTurn-hop*HOP)/HOP,e=Math.min(1,f/.75);cells+=hop+e*e*(3-2*e);h=f<.75?Math.sin(Math.PI*f/.75):0}else cells+=k}
+    const[px,pz]=ddTrack(ud.s0+cells*CELL);const[cx,cz]=ud.c;gr.position.set(px-ud.base[0]+(ud.base[0]-cx)*play,h*.06*play,pz-ud.base[1]+(ud.base[1]-cz)*play);i++}
 }
 function applyFx(it,fx,k,focus,t,mode){
   const st=it.st;const id=it.p.id,g=it.groups;const home=mode==='home';
