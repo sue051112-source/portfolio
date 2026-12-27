@@ -987,6 +987,43 @@ img.cut{object-fit:contain!important;padding:7%;box-sizing:border-box;filter:dro
  #a4facts ul li span{white-space:normal!important;word-break:keep-all}
  #a4facts ul li em{grid-column:2;text-align:left!important;white-space:normal!important;font-size:12px}
 }
+
+/* 역할 · 과정 */
+.rproc .rl2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;padding-top:8px;margin-bottom:56px}.rproc .rl2.solo{grid-template-columns:1fr}
+.rproc .rme .pct{display:block;font:650 56px/1 var(--disp);letter-spacing:-.03em;margin-top:14px}
+.rproc .rme small{display:block;font-size:13px;color:var(--mut);margin-top:6px}
+.rproc .rme ul{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rproc .rme li{font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink2)}
+.rproc .rme .tbd{font-size:15px;color:var(--mut);margin:14px 0 0}
+.rproc .rteam p:not(.mono){font-size:16px;line-height:1.7;color:var(--ink2);margin:10px 0 0}
+.rproc .rteam .plink{margin-top:20px;background:#111214;color:#fff;display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;font-size:14px;text-decoration:none}.rproc .rteam .plink:hover{background:#e2231a}
+.rproc .proc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.rproc .proc li{border-top:1px solid var(--line);padding:20px 0 30px}
+.rproc .proc span{font:600 13px var(--disp);color:var(--tink)}
+.rproc .proc h4{margin:10px 0 8px;font:650 18px/1.35 var(--kr);letter-spacing:-.015em}
+.rproc .proc p{margin:0;font-size:15.5px;line-height:1.7;color:var(--ink2)}
+figure .src{position:absolute;left:12px;top:12px;z-index:2;font:600 10px var(--disp);letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.88);color:#111;padding:4px 8px;border-radius:4px;pointer-events:none}
+@media (max-width:760px){.rproc .rl2{grid-template-columns:1fr;gap:32px}.rproc .proc{grid-template-columns:1fr}.rproc .rme .pct{font-size:44px}}
+
+/* 대표 프로젝트 진입 버튼 */
+.h6card .go{grid-column:1/3;grid-row:auto;align-self:start;justify-self:start;display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:10px 16px;border-radius:999px;background:#111214;color:#fff;font:500 13px var(--disp);letter-spacing:.02em;transition:background .25s}
+.h6card .go i{font-style:normal;transition:transform .3s}
+.h6card:hover .go{background:#e2231a;color:#fff;transform:none}
+.h6card:hover .go i{transform:translateX(4px)}
+.h6card .h6s{grid-column:1/3;font:600 10px var(--disp);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.h6card .h6s:empty{display:none}
+@media (max-width:1000px){.h6card{display:grid!important;position:absolute;left:auto;right:var(--pad);bottom:auto;top:auto;bottom:calc(var(--mrow,196px) + 14px);padding:10px 12px;min-width:0;row-gap:0}.h6card .n,.h6card small,.h6card .aw{display:none}.h6card b{font-size:15px}.h6card .go{margin-top:8px;padding:8px 12px;font-size:12px}}
+.wl .vp{display:block;margin-top:10px;font:500 12px var(--disp);letter-spacing:.04em;color:var(--ink)}
+.wl a:hover .vp{color:#e2231a}
+.sk small.pc{color:var(--mut)}
+.gh.sub b::after{content:" · 보조";font-weight:400;color:var(--mut)}
+.rproc .rme .mine{font-size:16px;line-height:1.75;color:var(--ink2);margin:20px 0 0;max-width:34em}
+.rproc .ainote{font-size:14px!important;color:var(--mut)!important}
+@media (max-width:560px){.ac .in{grid-template-columns:1fr!important;gap:18px}.ac .in img{aspect-ratio:4/3}}
+.c4pdf{display:flex;width:max-content;margin-left:max(0px,calc((100% - 1680px)/2))!important;align-items:center;gap:10px;margin-top:28px;padding:14px 22px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;font:500 15px var(--disp);letter-spacing:.02em;text-decoration:none;transition:background .25s,border-color .25s}
+.c4pdf:hover{background:#e2231a;border-color:#e2231a}
+.c4pdf i{font-style:normal}
+.aw1 .pr{word-break:keep-all;overflow-wrap:normal}
 </style>
 </head>
 <body>
@@ -997,7 +1034,7 @@ img.cut{object-fit:contain!important;padding:7%;box-sizing:border-box;filter:dro
   <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu" data-home><span></span><span></span></button>
   <a class="back" id="back" href="#works" hidden>← All work</a>
 </header>
-<nav id="menu" aria-label="사이트 메뉴" hidden><ol><li><a href="#skills"><em>01</em>Skills</a></li><li><a href="#awards"><em>02</em>Awards</a></li><li><a href="#about"><em>03</em>About</a></li><li><a href="#works"><em>04</em>Projects</a></li><li><a href="#contact"><em>05</em>Contact</a></li></ol></nav>
+<nav id="menu" aria-label="사이트 메뉴" hidden><ol><li><a href="#works"><em>01</em>Projects</a></li><li><a href="#awards"><em>02</em>Awards</a></li><li><a href="#map"><em>03</em>Project Map</a></li><li><a href="#skills"><em>04</em>Skills</a></li><li><a href="#about"><em>05</em>About</a></li><li><a href="#contact"><em>06</em>Contact</a></li></ol></nav>
 <nav id="side" aria-label="이 프로젝트의 섹션"></nav>
 <div id="intro" aria-hidden="true"><svg id="introsvg"><g id="ig"><path id="ipFull" d="" fill="none" stroke="#111214" stroke-linecap="round" stroke-linejoin="round"/><path id="ipShow" d="M52 92 C 60 84, 66 78, 70 80 C 74 84, 68 104, 70 116 C 72 128, 92 130, 102 118 C 110 108, 112 92, 114 80 C 116 104, 118 138, 114 162 C 110 186, 92 196, 84 184 C 76 170, 104 146, 134 128 C 150 118, 160 100, 172 84 C 166 82, 154 86, 154 96 C 154 108, 180 110, 180 122 C 180 136, 156 138, 146 130 C 168 132, 196 118, 214 94 C 230 72, 240 40, 232 26 C 224 14, 208 30, 206 60 C 204 90, 204 112, 206 128 C 208 104, 222 88, 242 90 C 260 92, 262 118, 246 128 C 234 136, 216 134, 214 124" fill="none" stroke="#111214" stroke-linecap="round" stroke-linejoin="round"/></g><path id="ipCon" d="" fill="none" stroke="#111214" stroke-linecap="round"/></svg></div>
 <div id="h6big" aria-hidden="true"></div>
@@ -1008,13 +1045,14 @@ img.cut{object-fit:contain!important;padding:7%;box-sizing:border-box;filter:dro
     <div class="h7" id="h7" aria-hidden="true"><div class="h7word" id="h7word"></div><div class="h7imgs" id="h7imgs"></div></div>
     <div class="stage" id="h-stage" data-i="-1"></div>
     <ol id="h-pick" hidden></ol>
-    <a class="h6card glass" id="h6card" href="#works"><span class="n" id="h6n"></span><b id="h6t"></b><small id="h6k"></small><span class="aw" id="h6a"></span><span class="go">→</span></a>
+    <a class="h6card glass" id="h6card" href="#works"><span class="n" id="h6n"></span><b id="h6t"></b><small id="h6k"></small><span class="aw" id="h6a"></span><span class="h6s" id="h6s"></span><span class="go">프로젝트 보기 <i>→</i></span></a>
     <div class="h5row b"><div class="h6me"><p class="h6name"><b>윤서빈</b><span>YOON SEOBIN</span></p><dl class="h6prof" id="h6prof"></dl></div><div class="h7nav"><button type="button" class="h7arr" id="h7prev" aria-label="이전 프로젝트"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="h6dots" id="h6dots" role="tablist" aria-label="대표 프로젝트"></div><button type="button" class="h7arr" id="h7next" aria-label="다음 프로젝트"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
   </section>
   <section class="man5" id="man" hidden><p id="manp"></p></section>
-  <section class="sec4" id="skills">
-    <header class="s4"><span class="no">01</span><h2>Skills</h2><span class="ct" id="skcount"></span></header>
-    <div id="skg"></div>
+  <section class="sec4" id="works">
+    <header class="s4"><span class="no">01</span><h2>Projects</h2><span class="ct" id="wcount"></span></header>
+    <div class="chips" id="chips" role="group" aria-label="분류"></div>
+    <div id="acc"></div>
   </section>
   <section class="sec4" id="awards">
     <header class="s4"><span class="no">02</span><h2>Awards</h2><span class="ct" id="awcount"></span></header>
@@ -1024,18 +1062,18 @@ img.cut{object-fit:contain!important;padding:7%;box-sizing:border-box;filter:dro
     <header class="s4"><span class="no">03</span><h2>Project Map</h2><span class="ct">분야 × 프로젝트</span></header>
     <div id="matrix"></div>
   </section>
-  <section class="sec4" id="about">
-    <header class="s4"><span class="no">04</span><h2>About</h2><span class="ct"></span></header>
-    <div class="a4"><p class="a4lead" id="a4lead"></p><div id="a4facts"></div></div>
+  <section class="sec4" id="skills">
+    <header class="s4"><span class="no">04</span><h2>Skills</h2><span class="ct" id="skcount"></span></header>
+    <div id="skg"></div>
   </section>
-  <section class="sec4" id="works">
-    <header class="s4"><span class="no">05</span><h2>Projects</h2><span class="ct" id="wcount"></span></header>
-    <div class="chips" id="chips" role="group" aria-label="분류"></div>
-    <div id="acc"></div>
+  <section class="sec4" id="about">
+    <header class="s4"><span class="no">05</span><h2>About</h2><span class="ct"></span></header>
+    <div class="a4"><p class="a4lead" id="a4lead"></p><div id="a4facts"></div></div>
   </section>
   <section class="c4" id="contact">
     <header class="s4"><span class="no">06</span><h2>Contact</h2><span class="ct" id="c4clock"></span></header>
     <a class="c4mail" id="c4mail" href="#"></a>
+    <a class="c4pdf" href="files/yoonseobin-portfolio.pdf" download="윤서빈_포트폴리오.pdf">Portfolio PDF <i>↓</i></a>
     <div class="c4foot"><span class="c4id"><svg class="lgf" viewBox="40 8 232 196" aria-hidden="true"><path d="M52 92 C 60 84, 66 78, 70 80 C 74 84, 68 104, 70 116 C 72 128, 92 130, 102 118 C 110 108, 112 92, 114 80 C 116 104, 118 138, 114 162 C 110 186, 92 196, 84 184 C 76 170, 104 146, 134 128 C 150 118, 160 100, 172 84 C 166 82, 154 86, 154 96 C 154 108, 180 110, 180 122 C 180 136, 156 138, 146 130 C 168 132, 196 118, 214 94 C 230 72, 240 40, 232 26 C 224 14, 208 30, 206 60 C 204 90, 204 112, 206 128 C 208 104, 222 88, 242 90 C 260 92, 262 118, 246 128 C 234 136, 216 134, 214 124" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>© 2026 Yoon Seobin</span><a href="#top">Top ↑</a></div>
   </section>
 </main>
