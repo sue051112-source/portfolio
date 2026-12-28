@@ -25,7 +25,7 @@ window.PROFILE = {
   ],
   facts: [
     ['Education', '명지대학교 인더스트리얼디자인전공 (2024–)'],
-    ['Awards', '대한민국디자인전람회 은상 · 부산국제디자인어워드 특별상 · 강원디자인어워드 특선 · 핀업 컨셉디자인어워드 Finalist · 대구국제디자인어워드 입선 · 경기 앵커 사업 장려상'],
+    ['Awards', '대한민국디자인전람회 은상 · 부산국제디자인어워드 특별상 · 강원디자인어워드 입선 · 핀업 컨셉디자인어워드 Finalist · 대구국제디자인어워드 입선 · 경기 앵커 사업 장려상'],
     ['Industry', '몽드라팡 · 엘리자베스 · 밸런스알엑스 · 심플어스'],
     ['Tools', 'Adobe CC · Figma · Rhino · KeyShot · D5 · AutoCAD · Unity · GameMaker · VS Code · Claude Code'],
   ],
@@ -44,7 +44,7 @@ window.PROFILE = {
     ['Industry', [['2026', '몽드라팡', '버블건'], ['2026', '엘리자베스', '향수 케이스'], ['2026', '밸런스알엑스', '크림 용기'], ['2026', '심플어스', '교구']]],
   ],
   manifesto: ['사람들이 무심코 하는 ', ['행동', 1], '에서 ', ['디자인', 0], '을 시작합니다. 매일 손이 닿는 물건을 다시 설계합니다.'],
-  marks: [['MondeLapin', '산학 · 몽드라팡'], ['Elizabeth', '산학 · 엘리자베스'], ['BalanceRX', '산학 · 밸런스알엑스'], ['Simpleus', '산학 · 심플어스'], ['대한민국디자인전람회', '은상 · 2026'], ['IBDA', '특별상 · 2026'], ['강원디자인어워드', '특선 · 2026'], ['Pin-up Award', 'Finalist · 2026']],
+  marks: [['MondeLapin', '산학 · 몽드라팡'], ['Elizabeth', '산학 · 엘리자베스'], ['BalanceRX', '산학 · 밸런스알엑스'], ['Simpleus', '산학 · 심플어스'], ['대한민국디자인전람회', '은상 · 2026'], ['IBDA', '특별상 · 2026'], ['강원디자인어워드', '입선 · 2026'], ['Pin-up Award', 'Finalist · 2026']],
   skills: [
     ['3D · Render · CAD', '3D', [['Rhino', 'rhinoceros'], ['KeyShot', 'keyshot'], ['D5 Render', 'd5'], ['AutoCAD', 'autocad'], ['3D Printing', '3D']]],
     ['Graphic · Motion', '2D', [['Photoshop', 'adobephotoshop'], ['Illustrator', 'adobeillustrator'], ['Figma', 'figma'], ['InDesign', 'adobeindesign'], ['After Effects', 'adobeaftereffects'], ['Premiere Pro', 'adobepremierepro']]],
@@ -58,7 +58,7 @@ window.PROFILE = {
       ['입선', '', '대구국제디자인어워드 (DIDA)', 'daegu', 0]]],
     ['DANGER DASH', '댄저대시 · 어린이 교육용 보드게임', 'dangerdash', [
       ['특별상', '', '부산국제디자인어워드 (IBDA)', '', 0, 'ibda'],
-      ['특선', '', '강원디자인어워드', 'gangwon', 0]]],
+      ['입선', '', '강원디자인어워드', 'gangwon', 0]]],
     ['MondeLapin', '몽드라팡 · 2-in-1 코끼리 버블건', 'mondelapin', [
       ['장려상', '', '2026 경기 앵커 사업 산학협력 마케팅 콘텐츠 지원사업', 'ypa', 0]]],
     ['FIX UP', '픽스업 · 성장형 반려견 하네스', '', [
@@ -83,7 +83,7 @@ window.PROFILE = {
     ['Awards', [
       ['2026', '대한민국디자인전람회 은상', '중소벤처기업부장관상 · ONGRIP'],
       ['2026', '부산국제디자인어워드(IBDA) 특별상', 'DANGER DASH'],
-      ['2026', '강원디자인어워드 특선', 'DANGER DASH'],
+      ['2026', '강원디자인어워드 입선', 'DANGER DASH'],
       ['2026', '핀업 컨셉디자인어워드 Finalist', 'ONGRIP'],
       ['2026', '대구국제디자인어워드 입선', 'ONGRIP'],
       ['2026', '경기 앵커 사업 산학협력 마케팅 콘텐츠 장려상', 'MondeLapin'],
@@ -485,7 +485,7 @@ window.PROJECTS = [
   gallery: [['og-grip', 'half'], ['og-phone', 'half'], ['og-life', 'half'], ['og-hall', 'half'], ['og-rail', 'wide']],
 },
 {
-  id: 'dangerdash', disc: ['edu', 'ux', 'prod'], cats: ['prod', 'aw'], award: 'IBDA 특별상', awardLong: 'IBDA 특별상 · 강원디자인어워드 특선', alogos: [['', 'ibda', '부산국제디자인어워드'], ['gangwon', '강원디자인어워드']], thumb: 'dd-thumb', view: [30, 38], title: 'DANGER DASH', kr: '댄저대시', year: '2026', type: 'Board Game · Education',
+  id: 'dangerdash', disc: ['edu', 'ux', 'prod'], cats: ['prod', 'aw'], award: 'IBDA 특별상', awardLong: 'IBDA 특별상 · 강원디자인어워드 입선', alogos: [['', 'ibda', '부산국제디자인어워드'], ['gangwon', '강원디자인어워드']], thumb: 'dd-thumb', view: [30, 38], title: 'DANGER DASH', kr: '댄저대시', year: '2026', type: 'Board Game · Education',
   course: '제품디자인프로세스', period: '2026', team: '윤서빈 · 고태민 · 김찬유', role: '시각 디자인 전반 · 레벨 디자인 · 앱 디자인 · 렌더링 · 패키지 목업 · 제품 목업 · 판넬 디자인 (기여도 40%)', tools: 'Rhino · KeyShot · Figma · Photoshop',
   tint: '#e8606d', bg: ['#eef4f2', '#f4eeee'],
   line: '전쟁의 위험성을 놀이로 일깨워주는 어린이용 보드게임',
@@ -534,7 +534,7 @@ window.PROJECTS = [
   detailTitle: 'Details',
   steps: [['Game Setup', '보드 주변에 모여 말과 카드, 독을 배치'], ['Start', '미션 카드를 뽑고 폰을 독에 놓은 뒤 주사위'], ['Danger Card', '위험 칸에 서면 카드를 뽑아 스캔'], ['Quiz', '퀴즈로 대처법을 배우고 카드 획득'], ['Learn and Win', '안전 수칙을 모두 모으면 승리']],
   stepTitle: 'How to play',
-  spec: [['수상', '2026 부산국제디자인어워드(IBDA) 특별상 · 2026 강원디자인어워드 특선'], ['결과물', '전시 판넬 2장 · 보드게임 목업 · 앱 UI']],
+  spec: [['수상', '2026 부산국제디자인어워드(IBDA) 특별상 · 2026 강원디자인어워드 입선'], ['결과물', '전시 판넬 2장 · 보드게임 목업 · 앱 UI']],
   gallery: [['dd-play', 'wide'], ['dd-workbook', 'wide'], ['dd-missions', 'wide'], ['dd-story', 'half cont'], ['dd-chars', 'half cont'], ['dd-ui', 'wide'], ['dd-open', 'wide']],
 },
 {
