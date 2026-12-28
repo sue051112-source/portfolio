@@ -425,7 +425,7 @@ window.PROJECTS = [
 },
 {
   id: 'ongrip', disc: ['res', 'prod', 'ux'], cats: ['prod', 'aw'], award: '전람회 은상', awardLong: '대한민국디자인전람회 은상 외 2', alogos: [['kde', '대한민국디자인전람회'], ['daegu', '대구국제디자인어워드'], ['', 'PIN UP\nDESIGN\nAWARDS', 'Pin-up Concept Design Award']], thumb: 'og-thumb', view: [14, 12], title: 'ONGRIP', kr: '온그립', year: '2026', type: 'Product · App · Care',
-  course: '공모전 출품작', period: '2026', team: '윤서빈 · 김찬유 · 고태민', role: '[내가 맡은 역할]', tools: 'Rhino · KeyShot · Figma · Photoshop',
+  course: '공모전 출품작', period: '2026', team: '윤서빈 · 김찬유 · 고태민', role: '아이데이션 · 리서치 · 스케치 · 제품디자인 · AI 이미지 생성 · 판넬 디자인 · 앱 UX/UI 설계와 구현 · 스케일 목업 (기여도 40%)', tools: 'Rhino · KeyShot · Figma · Photoshop',
   tint: '#2f9e5b', bg: ['#eef3ee', '#e9ece8'],
   line: '잡은 순간을 하루의 기록으로 남기는 손잡이',
   model: 'models/ongrip.glb',
@@ -486,7 +486,7 @@ window.PROJECTS = [
 },
 {
   id: 'dangerdash', disc: ['edu', 'ux', 'prod'], cats: ['prod', 'aw'], award: 'IBDA 특별상', awardLong: 'IBDA 특별상 · 강원디자인어워드 특선', alogos: [['', 'ibda', '부산국제디자인어워드'], ['gangwon', '강원디자인어워드']], thumb: 'dd-thumb', view: [30, 38], title: 'DANGER DASH', kr: '댄저대시', year: '2026', type: 'Board Game · Education',
-  course: '제품디자인프로세스', period: '2026', team: '윤서빈 · 고태민', role: '[내가 맡은 역할]', tools: 'Rhino · KeyShot · Figma · Photoshop',
+  course: '제품디자인프로세스', period: '2026', team: '윤서빈 · 고태민 · 김찬유', role: '시각 디자인 전반 · 레벨 디자인 · 앱 디자인 · 렌더링 · 패키지 목업 · 제품 목업 · 판넬 디자인 (기여도 40%)', tools: 'Rhino · KeyShot · Figma · Photoshop',
   tint: '#e8606d', bg: ['#eef4f2', '#f4eeee'],
   line: '전쟁의 위험성을 놀이로 일깨워주는 어린이용 보드게임',
   model: 'models/dangerdash.glb',
@@ -539,7 +539,7 @@ window.PROJECTS = [
 },
 {
   id: 'seoullo', disc: ['res', 'pub', 'brand'], cats: ['pub'], thumb: 'sl-hero', thumbPos: '50% 55%', view: [22, 38], title: 'Seoullo 7017', kr: '서울로7017', year: '2026', type: 'Public Design',
-  course: '퍼블릭디자인', period: '2026.09 – 12 (13주)', team: '윤서빈 · 고태민 · 김찬유 · 전민규', role: '[내가 맡은 역할]', tools: 'Rhino · KeyShot · Figma · Photoshop',
+  course: '퍼블릭디자인', period: '2026.09 – 12 (13주)', team: '윤서빈 · 고태민 · 김찬유 · 전민규', role: '아이데이션 · 리서치 · 현장 답사 · 모델링 · 렌더링 · 판넬 디자인 · 목업 제작 (기여도 25%)', tools: 'Rhino · KeyShot · Figma · Photoshop',
   tint: '#008c40', bg: ['#edf4ee', '#e7ebe9'],
   line: '찾기 쉽고, 걷기 편하고, 쉬기 좋은 서울로',
   model: 'models/seoullo.glb',
@@ -654,7 +654,7 @@ window.PROC = {
     '밀대 내부를 탄성줄로 이어 분리 후에도 한 덩어리로 남게 하고, 본체 하단 클립에 보관합니다. 손잡이는 일체형 사출을 고려해 몸체와 이어지는 꼬리 모양으로 바꿨고, 버블액과 전기 부품이 닿지 않게 배터리와 모터를 버블액보다 위에 뒀습니다.',
     '컬러는 보호자 185명 대상 시각 조사를 근거로 라이트 그레이와 파우더 블루로 정했습니다. 목업도 제작했습니다.',
     '흡기구의 실제 흡기 성능은 검증하지 못했습니다.'] },
-  balancerx: { ai: '목업 사진을 제외한 렌더 이미지는 AI로 생성했습니다.', out: '용기 디자인 · 렌더링 · 목업', make: 'mock', p: [
+  balancerx: { ai: '목업 사진을 제외한 렌더 이미지는 AI로 생성했습니다.', mine: '3인 팀에서 팀원 1명과 함께 프로젝트 대부분을 진행했습니다.', out: '용기 디자인 · 렌더링 · 목업', make: 'mock', p: [
     '사용자 인터뷰에서 “손에 물기가 있으면 뚜껑이 미끄러워요”, “크림 묻은 손으로 닫으니 용기에도 크림이 묻어요” 같은 불편이 나왔습니다.',
     '꾸준히 피부를 관리하며 성분을 따지는 30~40대를 위해, 한국적인 절제미로 브랜드를 보여주고 크림을 시작으로 시리즈를 넓힐 수 있는 용기를 목표로 했습니다.',
     '세 시안을 비교했습니다. 원통형 2안은 구조와 인쇄가 쉽지만 달항아리 콘셉트와 차별성이 약했고, 허리 곡선이 깊은 3안은 진열 식별력은 높지만 금형·유리 두께·세척 검토가 필요했습니다. 1안을 중심으로 발전시키고, 몸체는 기성 50mL 유리에 뚜껑만 새 금형으로 만들어 생산 부담을 줄였습니다.',
