@@ -715,6 +715,7 @@ function frameInner(now){
 function sm(st,key,target,k){st[key]=(st[key]??target)+(target-(st[key]??target))*k;return st[key]}
 function iceFx(it,fx,k,home){ // 뚜껑 · 눕히기 · 마개 · 물줄기 · 녹음 · 물방울
   const st=it.st,g=it.groups,holder=it.model.children[0];if(!holder)return;
+  const md=home?'h':'c';if(it.iceMode!==md){it.iceMode=md;Object.keys(st).forEach(q=>{if(q.startsWith('i_'))delete st[q]})} // 홈↔상세 전환 때는 애니메이션 없이 바로 그 상태로
   const v=(key,d=0)=>sm(st,'i_'+key,home?d:(fx[key]??d),k);
   const lo=v('lineup'),o=v('open',home?0:1),w=v('away'),lie=v('lie'),pl=v('plug'),wa=v('water'),me=v('melt'),gn=v('gone'),tl=v('tilt'),dr=v('drip');
   [g.lid,g.logo].forEach(q=>{if(!q)return;const L=q.obj;const sc=Math.max(.0001,1-w);L.visible=lo<.5&&sc>.02;L.position.set(o*.08,o*1.15+w*.4,-o*.22);L.rotation.set(-o*.32,0,-o*.12);const gr=q===g.lid?1.018:1;L.scale.set(sc*gr,sc,sc*gr)});

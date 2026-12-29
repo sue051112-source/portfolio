@@ -375,7 +375,7 @@ window.PROJECTS = [
   model: 'models/iceweep.glb',
   mats: { body: { c: '#ffd2dd', ac: '#ff9fb8', jelly: 1 }, lid: { c: '#ffd2dd', ac: '#ff9fb8', jelly: 1 }, plug: { clear: 1, c: '#fff6f8' }, insert: { c: '#ffd9e2', ac: '#ffb0c4', jelly: 1 }, ball: { chrome: 1 }, ice_point: { ice: 1 }, ice_wide: { ice: 1 }, ice_curve: { ice: 1 }, ice_contour: { ice: 1 } },
   shots: [
-    { cam: [26, 10, 5.2], at: [0, .2, 0], fx: { open: 1 }, k: 'Overview', h: '얼려 쓰는 데일리 아이스 괄사', p: '얼음과 스테인리스 볼을 한 몸체에 넣었습니다. 녹은 물은 얼굴로 흐르지 않고 몸체 안쪽으로 모입니다.', side: 'l' },
+    { cam: [26, 10, 5.2], at: [0, .2, 0], fx: { open: 1, away: 1 }, k: 'Overview', h: '얼려 쓰는 데일리 아이스 괄사', p: '얼음과 스테인리스 볼을 한 몸체에 넣었습니다. 녹은 물은 얼굴로 흐르지 않고 몸체 안쪽으로 모입니다.', side: 'l' },
     { fb: ['ice_point'], view: [14, 16], fill: .7, fx: { open: 1, away: 1 }, focus: 'ice_point', k: 'Ice + Steel', h: '한 번은 얼음으로, 한 번은 볼로', p: '얼음 면으로 얼굴 전체를 쓸어내리고, 얼음이 다 녹으면 안에서 차가워진 20mm 스테인리스 볼로 눈가를 굴립니다.', side: 'r' },
     { fb: ['body', 'lid'], view: [38, 10], fill: .74, fx: { open: 0 }, focus: 'body', k: 'Egg', h: '쥐기 좋고, 세워 둘 수 있는 달걀', p: '달걀형 몸체는 바닥에 세워 둘 수 있고, 옆면의 원형 홈에 엄지가 걸립니다. 실리콘 외피가 얼음과 손 사이를 한 겹 막고, 젖은 손에도 덜 미끄럽게 잡힙니다.', side: 'l' },
     { fb: ['body'], view: [-28, -16], fill: .7, fx: { open: 0, plug: 1 }, focus: 'plug', k: 'Drain', h: '물은 몸체 안쪽으로', p: '녹은 물은 가장자리 틈을 따라 몸체 안쪽에 모이고, 다 쓰면 바닥 실리콘 마개를 열어 비웁니다. 물은 옆으로 눕혀 채우기 때문에 얼굴에 닿는 얼음 면에 이음매가 없습니다.', side: 'r' },
